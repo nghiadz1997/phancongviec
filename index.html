@@ -168,9 +168,14 @@
                         Tổng Quan & Tiến Độ
                     </button>
                     <button onclick="switchTab('tasks')" id="tab-tasks" class="py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-                        Danh Sách Công Việc
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Danh Sách Bảo Trì
                         <span id="taskCountBadge" class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchTab('tree-tasks')" id="tab-tree-tasks" class="py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        Công Việc Cây Xanh
+                        <span id="treeCountBadge" class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
                     </button>
                     <button onclick="switchTab('analytics')" id="tab-analytics" class="py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -324,6 +329,77 @@
                         </div>
                     </div>
 
+                    <!-- Phân loại Thống kê & Báo cáo: Bảo Trì vs Cây Xanh -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Card Thống Kê Bảo Trì -->
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-all">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-800">Bảo Trì Kỹ Thuật</h4>
+                                        <p class="text-[11px] text-slate-400">Điện, nước, cơ sở vật chất, thiết bị</p>
+                                    </div>
+                                </div>
+                                <span id="dashBt-total" class="text-xl font-extrabold text-blue-600">0</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 py-3 text-center">
+                                <div class="bg-emerald-50/70 p-2 rounded-xl">
+                                    <p id="dashBt-done" class="text-base font-bold text-emerald-700">0</p>
+                                    <p class="text-[10px] text-emerald-600 font-semibold">Đã xong</p>
+                                </div>
+                                <div class="bg-amber-50/70 p-2 rounded-xl">
+                                    <p id="dashBt-inprogress" class="text-base font-bold text-amber-700">0</p>
+                                    <p class="text-[10px] text-amber-600 font-semibold">Đang làm</p>
+                                </div>
+                                <div class="bg-slate-100 p-2 rounded-xl">
+                                    <p id="dashBt-todo" class="text-base font-bold text-slate-700">0</p>
+                                    <p class="text-[10px] text-slate-500 font-semibold">Chờ làm</p>
+                                </div>
+                            </div>
+                            <button onclick="switchTab('tasks')" class="w-full mt-2 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
+                                <span>Xem danh sách việc Bảo trì</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+
+                        <!-- Card Thống Kê Cây Xanh -->
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-all">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-800">Công Việc Cây Xanh</h4>
+                                        <p class="text-[11px] text-slate-400">Tưới cây, dọn lá, cắt cỏ, sân tập lái, khu B</p>
+                                    </div>
+                                </div>
+                                <span id="dashCx-total" class="text-xl font-extrabold text-emerald-600">0</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 py-3 text-center">
+                                <div class="bg-emerald-50/70 p-2 rounded-xl">
+                                    <p id="dashCx-done" class="text-base font-bold text-emerald-700">0</p>
+                                    <p class="text-[10px] text-emerald-600 font-semibold">Đã xong</p>
+                                </div>
+                                <div class="bg-amber-50/70 p-2 rounded-xl">
+                                    <p id="dashCx-inprogress" class="text-base font-bold text-amber-700">0</p>
+                                    <p class="text-[10px] text-amber-600 font-semibold">Đang làm</p>
+                                </div>
+                                <div class="bg-slate-100 p-2 rounded-xl">
+                                    <p id="dashCx-todo" class="text-base font-bold text-slate-700">0</p>
+                                    <p class="text-[10px] text-slate-500 font-semibold">Chờ làm</p>
+                                </div>
+                            </div>
+                            <button onclick="switchTab('tree-tasks')" class="w-full mt-2 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
+                                <span>Xem danh sách việc Cây xanh</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Quick Summary Banner & Shortcuts -->
                     <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row justify-between items-center gap-4">
                         <div class="flex items-center gap-4">
@@ -349,6 +425,31 @@
                 <!-- VIEW 2: TASKS (DANH SÁCH CÔNG VIỆC) -->
                 <div id="view-tasks" class="hidden flex flex-col space-y-4">
                     
+                    <!-- Task Category Header Banner -->
+                    <div id="taskCategoryHeader" class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div id="taskCategoryIcon" class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 id="taskCategoryTitle" class="text-sm sm:text-base font-extrabold text-slate-800">Danh Sách Công Việc Bảo Trì</h3>
+                                <p id="taskCategorySubtitle" class="text-xs text-slate-500">Bảo trì điện, nước, cơ sở vật chất và thiết bị phòng ban</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Category Pills -->
+                        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold w-full sm:w-auto">
+                            <button onclick="setTaskTypeFilter('baotri')" id="btnFilterBaoTri" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-white shadow-sm text-blue-600 transition-all flex items-center justify-center gap-1.5">
+                                <span>🔧 Việc Bảo Trì</span>
+                                <span id="badgeBaoTriCount" class="bg-blue-100 text-blue-700 text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+                            </button>
+                            <button onclick="setTaskTypeFilter('cayxanh')" id="btnFilterCayXanh" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5">
+                                <span>🌿 Việc Cây Xanh</span>
+                                <span id="badgeCayXanhCount" class="bg-emerald-100 text-emerald-700 text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Search, Filters & Action Tools -->
                     <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
                         
@@ -880,10 +981,14 @@
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                 <span class="text-[10px]">Tổng quan</span>
             </button>
-            <button onclick="switchTab('tasks')" id="mTab-tasks" class="flex flex-col items-center py-1.5 px-3 text-slate-500 font-medium transition-all relative">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-                <span class="text-[10px]">Công việc</span>
+            <button onclick="switchTab('tasks')" id="mTab-tasks" class="flex flex-col items-center py-1.5 px-2 text-slate-500 font-medium transition-all relative">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span class="text-[10px]">Bảo trì</span>
                 <span id="mTaskBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-blue-600"></span>
+            </button>
+            <button onclick="switchTab('tree-tasks')" id="mTab-tree-tasks" class="flex flex-col items-center py-1.5 px-2 text-slate-500 font-medium transition-all relative">
+                <svg class="w-5 h-5 mb-0.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                <span class="text-[10px]">Cây xanh</span>
             </button>
             <button onclick="switchTab('analytics')" id="mTab-analytics" class="flex flex-col items-center py-1.5 px-3 text-slate-500 font-medium transition-all">
                 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -973,21 +1078,13 @@
                                 <span class="text-[10px] text-slate-500 font-medium admin-badge">Quyền: Trưởng / Phó Phòng</span>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div class="admin-only-field">
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Khu vực *</label>
-                                    <select id="taskKhuVuc" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500">
-                                        <option value="">Chọn khu vực</option>
-                                        <option value="Khu A">Khu A</option>
-                                        <option value="Khu B">Khu B</option>
-                                        <option value="Khu C">Khu C</option>
-                                        <option value="Khu D">Khu D</option>
-                                        <option value="PHÂN HIỆU">PHÂN HIỆU</option>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nhóm công việc *</label>
+                                    <select id="taskNhomViec" required class="w-full px-3 py-2 text-xs sm:text-sm font-bold border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500 text-blue-700">
+                                        <option value="baotri">🔧 Bảo trì & Kỹ thuật (Điện, Nước, CSVC...)</option>
+                                        <option value="cayxanh">🌿 Cây xanh & Cảnh quan (Tưới cây, Dọn lá...)</option>
                                     </select>
-                                </div>
-                                <div class="admin-only-field">
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Đơn vị / Phòng *</label>
-                                    <input type="text" id="taskDonVi" required placeholder="VD: Phòng Đào tạo, P.302..." class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500">
                                 </div>
                                 <div class="admin-only-field">
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Mức độ ưu tiên</label>
@@ -1001,18 +1098,37 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div class="admin-only-field">
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Hạng mục thiết bị</label>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Khu vực *</label>
+                                    <select id="taskKhuVuc" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500">
+                                        <option value="">Chọn khu vực</option>
+                                        <option value="Khu A">Khu A</option>
+                                        <option value="Khu B">Khu B</option>
+                                        <option value="Khu C">Khu C</option>
+                                        <option value="Khu D">Khu D</option>
+                                        <option value="PHÂN HIỆU">PHÂN HIỆU</option>
+                                    </select>
+                                </div>
+                                <div class="admin-only-field">
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Đơn vị / Phòng *</label>
+                                    <input type="text" id="taskDonVi" required placeholder="VD: Phòng Đào tạo, Sân tập lái, P.302..." class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="admin-only-field">
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Hạng mục thiết bị / Công việc</label>
                                     <select id="taskHangMuc" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500">
                                         <option value="Điện - Chiếu sáng">Điện - Chiếu sáng</option>
                                         <option value="Nước - Vệ sinh">Nước - Vệ sinh</option>
                                         <option value="Bàn ghế - CSVC">Bàn ghế - CSVC</option>
+                                        <option value="Cây xanh - Cảnh quan">Cây xanh - Cảnh quan</option>
                                         <option value="CNTT - Thiết bị dạy học">CNTT - Thiết bị dạy học</option>
                                         <option value="Khác">Khác</option>
                                     </select>
                                 </div>
                                 <div class="admin-only-field">
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Người phụ trách *</label>
-                                    <input type="text" id="taskNguoiPhuTrach" required placeholder="VD: Tuấn, Bình, Hòa..." class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500">
+                                    <input type="text" id="taskNguoiPhuTrach" required placeholder="VD: Tuấn, Bình, Hòa, Hiền..." class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500">
                                 </div>
                             </div>
 
@@ -1550,7 +1666,42 @@
         let selectedDate = new Date();
         let dateScope = 'day'; // 'day' | 'week' | 'all'
         let currentViewMode = 'table'; // 'table' (mặc định) | 'card'
+        let currentTaskType = 'baotri'; // 'baotri' | 'cayxanh'
         let deferredPrompt = null;
+
+        // Phân loại công việc: Cây xanh vs Bảo trì kỹ thuật (Điện, nước, CSVC)
+        window.isCayXanhTask = (task) => {
+            if (!task) return false;
+            if (task.nhomViec === 'cayxanh') return true;
+            if (task.nhomViec === 'baotri') return false;
+
+            const person = (task.nguoiPhuTrach || '').toLowerCase();
+            // Nhân viên phụ trách cây xanh theo phân công: Anh Hiền, Anh Hòa
+            if (person.includes('hiền') || person.includes('hien') || person.includes('hòa') || person.includes('hoa')) {
+                return true;
+            }
+
+            const hangMuc = (task.hangMuc || '').toLowerCase();
+            if (hangMuc.includes('cây') || hangMuc.includes('cay') || hangMuc.includes('cảnh quan') || hangMuc.includes('canh quan')) {
+                return true;
+            }
+
+            const text = `${task.noiDung || ''} ${task.donVi || ''} ${task.khuVuc || ''}`.toLowerCase();
+            const treeKeywords = [
+                'tưới cây', 'tuoi cay',
+                'dọn lá', 'don la', 'quét lá', 'quet la', 'quét dọn lá', 'quet don la',
+                'cắt cỏ', 'cat co',
+                'sân tập lái', 'san tap lai',
+                'cây xanh', 'cay xanh',
+                'cây cảnh', 'cay canh',
+                'chăm sóc cây', 'cham soc cay',
+                'cắt tỉa', 'cat tia',
+                'trồng cây', 'trong cay',
+                'hồ cá', 'ho ca',
+                'đài phun nước', 'dai phun nuoc'
+            ];
+            return treeKeywords.some(kw => text.includes(kw));
+        };
 
         // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
@@ -1713,38 +1864,108 @@
 
         // Navigation Tabs (Mobile & Desktop)
         window.switchTab = (tabName) => {
-            const views = ['dashboard', 'tasks', 'analytics', 'users', 'smartclean'];
-            views.forEach(v => {
-                document.getElementById(`view-${v}`)?.classList.add('hidden');
-                
+            const allNavTabs = ['dashboard', 'tasks', 'tree-tasks', 'analytics', 'users', 'smartclean'];
+            allNavTabs.forEach(v => {
                 // Desktop tabs
                 const dTab = document.getElementById(`tab-${v}`);
                 if (dTab) {
-                    dTab.classList.remove('text-blue-600', 'border-blue-600');
+                    dTab.classList.remove('text-blue-600', 'border-blue-600', 'text-emerald-600', 'border-emerald-600');
                     dTab.classList.add('text-slate-600', 'border-transparent');
                 }
 
                 // Mobile bottom tabs
                 const mTab = document.getElementById(`mTab-${v}`);
                 if (mTab) {
-                    mTab.classList.remove('text-blue-600', 'font-bold');
+                    mTab.classList.remove('text-blue-600', 'text-emerald-600', 'font-bold');
                     mTab.classList.add('text-slate-500', 'font-medium');
                 }
             });
 
-            document.getElementById(`view-${tabName}`)?.classList.remove('hidden');
+            // Ẩn tất cả view panels
+            const viewPanels = ['dashboard', 'tasks', 'analytics', 'users', 'smartclean'];
+            viewPanels.forEach(vp => {
+                document.getElementById(`view-${vp}`)?.classList.add('hidden');
+            });
+
+            if (tabName === 'tasks') {
+                currentTaskType = 'baotri';
+                document.getElementById('view-tasks')?.classList.remove('hidden');
+                updateCategoryHeaderUI('baotri');
+            } else if (tabName === 'tree-tasks') {
+                currentTaskType = 'cayxanh';
+                document.getElementById('view-tasks')?.classList.remove('hidden');
+                updateCategoryHeaderUI('cayxanh');
+            } else {
+                document.getElementById(`view-${tabName}`)?.classList.remove('hidden');
+            }
             if (tabName === 'smartclean') renderSmartCleanUI();
 
             const activeDTab = document.getElementById(`tab-${tabName}`);
             if (activeDTab) {
                 activeDTab.classList.remove('text-slate-600', 'border-transparent');
-                activeDTab.classList.add('text-blue-600', 'border-blue-600');
+                if (tabName === 'tree-tasks') {
+                    activeDTab.classList.add('text-emerald-600', 'border-emerald-600');
+                } else {
+                    activeDTab.classList.add('text-blue-600', 'border-blue-600');
+                }
             }
 
             const activeMTab = document.getElementById(`mTab-${tabName}`);
             if (activeMTab) {
                 activeMTab.classList.remove('text-slate-500', 'font-medium');
-                activeMTab.classList.add('text-blue-600', 'font-bold');
+                if (tabName === 'tree-tasks') {
+                    activeMTab.classList.add('text-emerald-600', 'font-bold');
+                } else {
+                    activeMTab.classList.add('text-blue-600', 'font-bold');
+                }
+            }
+
+            if (tabName === 'tasks' || tabName === 'tree-tasks') {
+                renderTasks();
+            } else if (tabName === 'dashboard') {
+                updateDashboardStats();
+            } else if (tabName === 'analytics') {
+                updateAnalyticsView();
+            }
+        };
+
+        window.setTaskTypeFilter = (type) => {
+            switchTab(type === 'cayxanh' ? 'tree-tasks' : 'tasks');
+        };
+
+        window.updateCategoryHeaderUI = (type) => {
+            const iconEl = document.getElementById('taskCategoryIcon');
+            const titleEl = document.getElementById('taskCategoryTitle');
+            const subTitleEl = document.getElementById('taskCategorySubtitle');
+            const btnBt = document.getElementById('btnFilterBaoTri');
+            const btnCx = document.getElementById('btnFilterCayXanh');
+
+            if (type === 'cayxanh') {
+                if (iconEl) {
+                    iconEl.className = "w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0";
+                    iconEl.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`;
+                }
+                if (titleEl) titleEl.innerText = "Danh Sách Công Việc Cây Xanh";
+                if (subTitleEl) subTitleEl.innerText = "Tưới cây, dọn lá, cắt cỏ, chăm sóc khuôn viên sân tập lái xe, khu B...";
+                if (btnCx) {
+                    btnCx.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-white shadow-sm text-emerald-700 font-extrabold transition-all flex items-center justify-center gap-1.5 ring-1 ring-emerald-200";
+                }
+                if (btnBt) {
+                    btnBt.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 ring-0";
+                }
+            } else {
+                if (iconEl) {
+                    iconEl.className = "w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0";
+                    iconEl.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
+                }
+                if (titleEl) titleEl.innerText = "Danh Sách Công Việc Bảo Trì";
+                if (subTitleEl) subTitleEl.innerText = "Bảo trì điện, nước, cơ sở vật chất và thiết bị phòng ban";
+                if (btnBt) {
+                    btnBt.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg bg-white shadow-sm text-blue-600 font-extrabold transition-all flex items-center justify-center gap-1.5 ring-1 ring-blue-200";
+                }
+                if (btnCx) {
+                    btnCx.className = "flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 ring-0";
+                }
             }
         };
 
@@ -1940,7 +2161,21 @@
                 tasks = [];
                 snapshot.forEach(d => tasks.push({ id: d.id, ...d.data() }));
 
-                document.getElementById('taskCountBadge').innerText = tasks.length;
+                // Phân loại số lượng
+                const baoTriTasks = tasks.filter(t => !isCayXanhTask(t));
+                const cayXanhTasks = tasks.filter(t => isCayXanhTask(t));
+
+                const taskBadge = document.getElementById('taskCountBadge');
+                if (taskBadge) taskBadge.innerText = baoTriTasks.length;
+
+                const treeBadge = document.getElementById('treeCountBadge');
+                if (treeBadge) treeBadge.innerText = cayXanhTasks.length;
+
+                const pillBaoTri = document.getElementById('badgeBaoTriCount');
+                if (pillBaoTri) pillBaoTri.innerText = baoTriTasks.length;
+
+                const pillCayXanh = document.getElementById('badgeCayXanhCount');
+                if (pillCayXanh) pillCayXanh.innerText = cayXanhTasks.length;
                 
                 updateDateDisplay();
                 showLoader(false);
@@ -1961,13 +2196,14 @@
             });
         };
 
-        // Filter Tasks by Scope & Inputs
-        const getFilteredTasks = () => {
+        // Filter Tasks by Scope & Inputs (overrideCategory: 'all' | 'baotri' | 'cayxanh')
+        const getFilteredTasks = (overrideCategory = null) => {
             const searchVal = document.getElementById('searchInput')?.value.toLowerCase() || '';
             const filterStatus = document.getElementById('filterStatus')?.value || 'all';
             const filterArea = document.getElementById('filterArea')?.value || 'all';
             const filterPriority = document.getElementById('filterPriority')?.value || 'all';
             const dateStr = getSelectedDateString();
+            const categoryFilter = overrideCategory !== null ? overrideCategory : currentTaskType;
 
             // Tính phạm vi tuần nếu dateScope === 'week'
             const currentObj = new Date(selectedDate);
@@ -1977,6 +2213,13 @@
             const endWeekStr = lastDayOfWeek.toISOString().split('T')[0];
 
             return tasks.filter(t => {
+                // Phân tách Tab Bảo Trì vs Tab Cây Xanh
+                if (categoryFilter === 'cayxanh') {
+                    if (!isCayXanhTask(t)) return false;
+                } else if (categoryFilter === 'baotri') {
+                    if (isCayXanhTask(t)) return false;
+                }
+
                 // 1. Date Scope:
                 // Việc của ngày nào chỉ hiển thị trong ngày đó, không tràn qua ngày sau nếu đã quá ngày hạn
                 if (dateScope === 'day') {
@@ -2021,11 +2264,12 @@
 
         // Update Dashboard Statistics & SVG Donut Chart
         const updateDashboardStats = () => {
-            const list = getFilteredTasks();
-            const total = list.length;
-            const done = list.filter(t => t.trangThai === 'Hoàn Thành').length;
-            const inProgress = list.filter(t => t.trangThai === 'Đang Thực Hiện').length;
-            const todo = list.filter(t => t.trangThai === 'Chưa Thực Hiện' || !t.trangThai).length;
+            // Lấy toàn bộ danh sách trong scope ngày/tuần không phân biệt nhóm để tính tổng quan
+            const listAll = getFilteredTasks('all');
+            const total = listAll.length;
+            const done = listAll.filter(t => t.trangThai === 'Hoàn Thành').length;
+            const inProgress = listAll.filter(t => t.trangThai === 'Đang Thực Hiện').length;
+            const todo = listAll.filter(t => t.trangThai === 'Chưa Thực Hiện' || !t.trangThai).length;
 
             const elTotal = document.getElementById('stat-total');
             const elDone = document.getElementById('stat-done');
@@ -2036,6 +2280,38 @@
             if (elDone) elDone.innerText = done;
             if (elInProgress) elInProgress.innerText = inProgress;
             if (elTodo) elTodo.innerText = todo;
+
+            // Thống kê chi tiết riêng cho Nhóm Bảo Trì
+            const btList = listAll.filter(t => !isCayXanhTask(t));
+            const btTotal = btList.length;
+            const btDone = btList.filter(t => t.trangThai === 'Hoàn Thành').length;
+            const btInProg = btList.filter(t => t.trangThai === 'Đang Thực Hiện').length;
+            const btTodo = btList.filter(t => t.trangThai === 'Chưa Thực Hiện' || !t.trangThai).length;
+
+            const dashBtTotal = document.getElementById('dashBt-total');
+            const dashBtDone = document.getElementById('dashBt-done');
+            const dashBtInProg = document.getElementById('dashBt-inprogress');
+            const dashBtTodo = document.getElementById('dashBt-todo');
+            if (dashBtTotal) dashBtTotal.innerText = btTotal;
+            if (dashBtDone) dashBtDone.innerText = btDone;
+            if (dashBtInProg) dashBtInProg.innerText = btInProg;
+            if (dashBtTodo) dashBtTodo.innerText = btTodo;
+
+            // Thống kê chi tiết riêng cho Nhóm Cây Xanh
+            const cxList = listAll.filter(t => isCayXanhTask(t));
+            const cxTotal = cxList.length;
+            const cxDone = cxList.filter(t => t.trangThai === 'Hoàn Thành').length;
+            const cxInProg = cxList.filter(t => t.trangThai === 'Đang Thực Hiện').length;
+            const cxTodo = cxList.filter(t => t.trangThai === 'Chưa Thực Hiện' || !t.trangThai).length;
+
+            const dashCxTotal = document.getElementById('dashCx-total');
+            const dashCxDone = document.getElementById('dashCx-done');
+            const dashCxInProg = document.getElementById('dashCx-inprogress');
+            const dashCxTodo = document.getElementById('dashCx-todo');
+            if (dashCxTotal) dashCxTotal.innerText = cxTotal;
+            if (dashCxDone) dashCxDone.innerText = cxDone;
+            if (dashCxInProg) dashCxInProg.innerText = cxInProg;
+            if (dashCxTodo) dashCxTodo.innerText = cxTodo;
 
             // SVG Donut Calculations
             const pDone = total ? (done / total) * 100 : 0;
@@ -2367,6 +2643,17 @@
             document.getElementById('taskGioBatDauThucTe').value = '';
             document.getElementById('taskGioKetThucThucTe').value = '';
             
+            const nhomSelect = document.getElementById('taskNhomViec');
+            if (nhomSelect) {
+                nhomSelect.value = (currentTaskType === 'cayxanh') ? 'cayxanh' : 'baotri';
+            }
+            if (currentTaskType === 'cayxanh') {
+                document.getElementById('taskHangMuc').value = 'Cây xanh - Cảnh quan';
+                document.getElementById('taskDonVi').value = 'Sân tập lái xe';
+            } else {
+                document.getElementById('taskHangMuc').value = 'Điện - Chiếu sáng';
+            }
+
             document.getElementById('taskModalTitle').innerHTML = `
                 <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
                 <span>Giao Việc Mới</span>
@@ -2387,6 +2674,10 @@
             if (!task) return;
 
             document.getElementById('taskId').value = task.id;
+            const nhomSelect = document.getElementById('taskNhomViec');
+            if (nhomSelect) {
+                nhomSelect.value = task.nhomViec || (isCayXanhTask(task) ? 'cayxanh' : 'baotri');
+            }
             document.getElementById('taskKhuVuc').value = task.khuVuc || '';
             document.getElementById('taskDonVi').value = task.donVi || '';
             document.getElementById('taskMucDoUuTien').value = task.mucDoUuTien || 'Bình thường';
@@ -2472,6 +2763,7 @@
             if (isManager) {
                 taskData = {
                     ...taskData,
+                    nhomViec: document.getElementById('taskNhomViec')?.value || (currentTaskType === 'cayxanh' ? 'cayxanh' : 'baotri'),
                     khuVuc: document.getElementById('taskKhuVuc').value,
                     donVi: document.getElementById('taskDonVi').value.trim(),
                     mucDoUuTien: document.getElementById('taskMucDoUuTien').value,
@@ -2551,6 +2843,7 @@
                 'Điện - Chiếu sáng',
                 'Nước - Vệ sinh',
                 'Bàn ghế - CSVC',
+                'Cây xanh - Cảnh quan',
                 'CNTT - Thiết bị dạy học',
                 'Khác'
             ];
@@ -2648,10 +2941,13 @@
             ws['!cols'] = colWidths;
 
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "BaoTri_NSG");
+            const isTree = currentTaskType === 'cayxanh';
+            const sheetName = isTree ? "CayXanh_NSG" : "BaoTri_NSG";
+            const filePrefix = isTree ? "BaoCao_CongViec_CayXanh_NSG" : "BaoCao_BaoTri_NSG";
+            XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
             const dateStr = getSelectedDateString();
-            XLSX.writeFile(wb, `BaoCao_BaoTri_NSG_${dateStr}.xlsx`);
+            XLSX.writeFile(wb, `${filePrefix}_${dateStr}.xlsx`);
             showToast("Đã xuất file Excel thành công!", "success");
         };
 
