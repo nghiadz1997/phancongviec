@@ -3426,6 +3426,7 @@
                             <select onchange="updateUserRole('${u.id}', this.value)" class="text-xs font-semibold px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 <option value="user" ${u.role === 'user' ? 'selected' : ''}>Kỹ thuật viên</option>
                                 <option value="truongphong" ${u.role === 'truongphong' ? 'selected' : ''}>Trưởng Phòng</option>
+                            <option value="baove" ${u.role === 'baove' ? 'selected' : ''}>Bảo Vệ</option>
                                 <option value="phophong" ${u.role === 'phophong' ? 'selected' : ''}>Phó Phòng</option>
                                 <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Quản trị viên</option>
                             </select>
