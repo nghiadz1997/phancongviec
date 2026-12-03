@@ -1523,6 +1523,7 @@
                             <option value="user">Kỹ thuật viên / Nhân viên (Chỉ cập nhật tiến độ)</option>
                             <option value="truongphong">Trưởng Phòng (Có quyền giao việc)</option>
                             <option value="phophong">Phó Phòng (Có quyền giao việc)</option>
+                        <option value="baove">Bảo Vệ (Quét QR & Tuần tra)</option>
                             <option value="admin">Quản Trị Viên (Toàn quyền hệ thống)</option>
                         </select>
                     </div>
@@ -2514,6 +2515,7 @@
                     if (currentUserData.role === 'admin') roleDisplay = "Quản trị viên";
                     else if (currentUserData.role === 'truongphong') roleDisplay = "Trưởng Phòng";
                     else if (currentUserData.role === 'phophong') roleDisplay = "Phó Phòng";
+                else if (currentUserData.role === 'baove') roleDisplay = "Bảo Vệ";
 
                     document.getElementById('headerUserName').innerText = currentUserData.displayName;
                     document.getElementById('headerUserRole').innerHTML = `
@@ -3415,6 +3417,7 @@
                 if (u.role === 'admin') roleName = 'Quản trị viên';
                 else if (u.role === 'truongphong') roleName = 'Trưởng Phòng';
                 else if (u.role === 'phophong') roleName = 'Phó Phòng';
+                else if (u.role === 'baove') roleName = 'Bảo Vệ';
 
                 tr.innerHTML = `
                     <td class="px-5 py-3 font-semibold text-slate-900">${u.email}</td>
