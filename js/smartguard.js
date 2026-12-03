@@ -720,10 +720,42 @@ function renderGuardCampusesAndCheckpoints() {
     }).join('');
 }
 
+window.updateCpSummaryPreview = () => {
+    const cSel = document.getElementById('sgCpCampus');
+    const aSel = document.getElementById('sgCpArea');
+    const prev = document.getElementById('sgCpSummaryPreview');
+    if (prev && cSel && aSel) {
+        const cName = cSel.options[cSel.selectedIndex]?.text || '';
+        prev.innerText = `${cName} • ${aSel.value}`;
+    }
+};
+
+window.getMyCurrentGpsForCp = () => {
+    if (!navigator.geolocation) {
+        window.showToast('Thiết bị không hỗ trợ GPS!', 'error');
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        (pos) => {
+            document.getElementById('sgCpLat').value = pos.coords.latitude.toFixed(6);
+            document.getElementById('sgCpLng').value = pos.coords.longitude.toFixed(6);
+            window.showToast('Đã lấy tọa độ GPS thực tế!', 'success');
+        },
+        (err) => window.showToast('Không lấy được GPS: ' + err.message, 'error'),
+        { enableHighAccuracy: true, timeout: 10000 }
+    );
+};
+
 window.saveCheckpointFromModal = async () => {
     const campusId = document.getElementById('sgCpCampus').value;
     const name = document.getElementById('sgCpName').value.trim();
     const code = document.getElementById('sgCpCode').value.trim();
+    const floor = document.getElementById('sgCpFloor')?.value || '';
+    const area = document.getElementById('sgCpArea')?.value || '';
+    const note = document.getElementById('sgCpNote')?.value.trim() || '';
+    const radius = parseInt(document.getElementById('sgCpRadius')?.value || '30', 10);
+    const maxError = parseInt(document.getElementById('sgCpMaxError')?.value || '40', 10);
+    const checklist = document.getElementById('sgCpChecklist')?.value || '';
     const lat = parseFloat(document.getElementById('sgCpLat').value);
     const lng = parseFloat(document.getElementById('sgCpLng').value);
     if (!name || !code || isNaN(lat) || isNaN(lng)) {
@@ -731,16 +763,17 @@ window.saveCheckpointFromModal = async () => {
         return;
     }
     await addDoc(collection(GuardState.db, 'guard_checkpoints'), {
-        campusId, name, code, lat, lng, createdAt: serverTimestamp()
+        campusId, name, code, floor, area, note, radius, maxError, checklist, lat, lng, createdAt: serverTimestamp()
     });
     document.getElementById('sgCheckpointModal')?.classList.add('hidden');
-    window.showToast('Đã thêm chốt tuần tra QR/GPS!', 'success');
+    window.showToast('Đã lưu điểm tuần tra mới!', 'success');
 };
 
 window.openAddCheckpointModal = () => {
     const sel = document.getElementById('sgCpCampus');
     if (sel) sel.innerHTML = GuardState.campuses.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-    document.getElementById('sgCpCode').value = `CP-${String(GuardState.checkpoints.length + 1).padStart(3, '0')}`;
+    document.getElementById('sgCpCode').value = `NSG-PT-${String(301 + GuardState.checkpoints.length)}`;
+    window.updateCpSummaryPreview();
     document.getElementById('sgCheckpointModal')?.classList.remove('hidden');
 };
 

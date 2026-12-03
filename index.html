@@ -1674,17 +1674,100 @@
     </div>
     <div id="sgCheckpointModal" class="fixed inset-0 z-[85] hidden overflow-y-auto">
         <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="fixed inset-0 bg-slate-900/70" onclick="document.getElementById('sgCheckpointModal').classList.add('hidden')"></div>
-            <div class="bg-white rounded-3xl p-5 max-w-md w-full relative z-10 space-y-3">
-                <h3 class="font-black text-sm">Thêm Chốt Tuần Tra QR/GPS</h3>
-                <select id="sgCpCampus" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white"></select>
-                <input type="text" id="sgCpName" placeholder="Tên chốt (VD: Cổng chính Khu A)" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
-                <input type="text" id="sgCpCode" placeholder="Mã chốt (VD: CP-001)" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
-                <div class="grid grid-cols-2 gap-2">
-                    <input type="text" id="sgCpLat" placeholder="Vĩ độ (Lat)" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
-                    <input type="text" id="sgCpLng" placeholder="Kinh độ (Lng)" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+            <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="document.getElementById('sgCheckpointModal').classList.add('hidden')"></div>
+            <div class="bg-[#0f172a] border border-slate-800 text-slate-100 rounded-3xl p-5 sm:p-6 max-w-lg w-full relative z-10 shadow-2xl space-y-4">
+                <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                    <h3 class="font-black text-base text-white">Thêm Điểm Tuần Tra Mới</h3>
+                    <button onclick="document.getElementById('sgCheckpointModal').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg">✕</button>
                 </div>
-                <button onclick="window.saveCheckpointFromModal()" class="w-full py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-xl">Lưu Chốt QR/GPS</button>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Mã điểm (ID):</label>
+                        <input type="text" id="sgCpCode" placeholder="NSG-PT-301" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Tầng / Vị trí cụ thể:</label>
+                        <select id="sgCpFloor" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl outline-none">
+                            <option value="Mặt bằng sân / Ngoài trời">Mặt bằng sân / Ngoài trời</option>
+                            <option value="Tầng trệt">Tầng trệt</option>
+                            <option value="Tầng 1">Tầng 1</option>
+                            <option value="Tầng 2">Tầng 2</option>
+                            <option value="Tầng 3">Tầng 3</option>
+                            <option value="Tầng 4">Tầng 4</option>
+                            <option value="Sân thượng">Sân thượng</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+                    <label class="block text-[11px] font-bold text-emerald-400">Chọn Cơ sở (1 trong 7 cơ sở của Trường):</label>
+                    <select id="sgCpCampus" onchange="window.updateCpSummaryPreview()" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl outline-none"></select>
+                    <label class="block text-[11px] font-bold text-slate-300 pt-1">Khu vực / Tòa nhà tại cơ sở:</label>
+                    <select id="sgCpArea" onchange="window.updateCpSummaryPreview()" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl outline-none">
+                        <option value="Cổng chính đường Cao Lỗ & Bốt trực">Cổng chính đường Cao Lỗ & Bốt trực</option>
+                        <option value="Khu A / Văn phòng">Khu A / Văn phòng</option>
+                        <option value="Khu B / Giảng đường">Khu B / Giảng đường</option>
+                        <option value="Nhà xe & Sân sau">Nhà xe & Sân sau</option>
+                        <option value="Trạm bơm / Kho vật tư">Trạm bơm / Kho vật tư</option>
+                    </select>
+                    <div id="sgCpSummaryPreview" class="px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] text-slate-300"></div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Tên điểm tuần tra:</label>
+                    <input type="text" id="sgCpName" placeholder="Ví dụ: Trạm bơm cứu hỏa & Tủ điều khiển" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl outline-none focus:border-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Ghi chú vị trí / Hướng dẫn bảo vệ:</label>
+                    <textarea id="sgCpNote" rows="2" placeholder="Nhập hướng dẫn kiểm tra tại điểm..." class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-white">📍 Tọa độ GPS WGS-84</span>
+                        <button type="button" onclick="window.getMyCurrentGpsForCp()" class="text-[11px] font-bold text-emerald-400 hover:underline cursor-pointer">🎯 Lấy GPS thực tế của tôi</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Vĩ độ (Latitude):</label>
+                            <input type="text" id="sgCpLat" placeholder="10.74115" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Kinh độ (Longitude):</label>
+                            <input type="text" id="sgCpLng" placeholder="106.67885" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Bán kính cho phép (mét):</label>
+                        <input type="number" id="sgCpRadius" value="30" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                        <p class="text-[10px] text-slate-500 mt-1">Khuyến nghị: 30 - 50m</p>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Sai số GPS tối đa (mét):</label>
+                        <input type="number" id="sgCpMaxError" value="40" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                        <p class="text-[10px] text-slate-500 mt-1">Ngăn GPS trôi dạt: &lt; 40m</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Biểu mẫu Checklist khi quét:</label>
+                    <select id="sgCpChecklist" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl outline-none">
+                        <option value="Kiểm tra Cửa phòng & Khóa an toàn">Kiểm tra Cửa phòng & Khóa an toàn</option>
+                        <option value="Kiểm tra PCCC & Điện nước">Kiểm tra PCCC & Điện nước</option>
+                        <option value="Kiểm tra An ninh cổng & Bãi xe">Kiểm tra An ninh cổng & Bãi xe</option>
+                        <option value="Kiểm tra Chung">Kiểm tra Chung</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+                    <button onclick="document.getElementById('sgCheckpointModal').classList.add('hidden')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer">Hủy</button>
+                    <button onclick="window.saveCheckpointFromModal()" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold rounded-xl shadow cursor-pointer">Lưu Điểm Tuần Tra</button>
+                </div>
             </div>
         </div>
     </div>
