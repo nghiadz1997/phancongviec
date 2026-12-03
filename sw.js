@@ -1,10 +1,11 @@
 // Service Worker cho Ứng dụng NSG SMART FACILITY
-const CACHE_NAME = 'baotri-nsg-v2.5.1-facility';
+const CACHE_NAME = 'baotri-nsg-v2.6.0-smartguard';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './js/smartclean.js',
+  './js/smartguard.js',
   './icons/logo.png',
   './icons/icon-192.png',
   './icons/icon-512.png',

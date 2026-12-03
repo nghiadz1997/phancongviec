@@ -100,5 +100,55 @@ service cloud.firestore {
       allow read: if isAuthenticated() && isManager();
       allow write: if isAuthenticated() && isAdmin();
     }
+
+    // 5. MODULE CÔNG VIỆC BẢO VỆ (NSG SMART GUARD)
+    function isGuardOrManager() {
+      return isManager() || getUserRole() == 'baove';
+    }
+
+    // 5.1. Cơ sở & Chốt tuần tra QR/GPS
+    match /guard_campuses/{docId} {
+      allow read: if isAuthenticated() && isGuardOrManager();
+      allow write: if isAuthenticated() && isManager();
+    }
+    match /guard_checkpoints/{docId} {
+      allow read: if isAuthenticated() && isGuardOrManager();
+      allow write: if isAuthenticated() && isManager();
+    }
+
+    // 5.2. Lịch phân công ca trực 24H & Định biên
+    match /guard_shifts/{docId} {
+      allow read: if isAuthenticated() && isGuardOrManager();
+      allow write: if isAuthenticated() && isManager();
+    }
+
+    // 5.3. Phiên nhận ca / kết thúc ca (Smart Check-in) & Trực thay
+    match /guard_checkins/{docId} {
+      allow read: if isAuthenticated() && isGuardOrManager();
+      allow create, update: if isAuthenticated() && isGuardOrManager();
+      allow delete: if isAuthenticated() && isAdmin();
+    }
+
+    // 5.4. Nhật ký tuần tra QR & GPS (bất biến - không ghi đè)
+    match /guard_patrols/{docId} {
+      allow read: if isAuthenticated() && isGuardOrManager();
+      allow create: if isAuthenticated() && isGuardOrManager();
+      allow update, delete: if isAuthenticated() && isAdmin();
+    }
+
+    // 5.5. Báo sự cố khẩn cấp (SOS)
+    match /guard_sos/{docId} {
+      allow read: if isAuthenticated() && isGuardOrManager();
+      allow create: if isAuthenticated() && isGuardOrManager();
+      allow update: if isAuthenticated() && isManager();
+      allow delete: if isAuthenticated() && isAdmin();
+    }
+
+    // 5.6. Nhật ký kiểm toán phê duyệt / thay đổi ca
+    match /guard_audit_logs/{docId} {
+      allow read: if isAuthenticated() && isManager();
+      allow create: if isAuthenticated() && isGuardOrManager();
+      allow update, delete: if false;
+    }
   }
 }
