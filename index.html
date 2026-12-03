@@ -2300,7 +2300,7 @@
 
         // Navigation Tabs (Mobile & Desktop)
         window.switchTab = (tabName) => {
-            const allNavTabs = ['dashboard', 'tasks', 'tree-tasks', 'analytics', 'users', 'smartclean'];
+            const allNavTabs = ['dashboard', 'tasks', 'tree-tasks', 'analytics', 'users', 'smartclean', 'smartguard'];
             allNavTabs.forEach(v => {
                 // Desktop tabs
                 const dTab = document.getElementById(`tab-${v}`);
@@ -2318,7 +2318,7 @@
             });
 
             // Ẩn tất cả view panels
-            const viewPanels = ['dashboard', 'tasks', 'analytics', 'users', 'smartclean'];
+            const viewPanels = ['dashboard', 'tasks', 'analytics', 'users', 'smartclean', 'smartguard'];
             viewPanels.forEach(vp => {
                 document.getElementById(`view-${vp}`)?.classList.add('hidden');
             });
