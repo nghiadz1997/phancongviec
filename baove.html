@@ -81,11 +81,15 @@
         import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { initSmartGuardModule, GuardState } from "./js/smartguard.js";
 
-        // Dùng chung cấu hình Firebase với index.html
-        const res = await fetch('./index.html');
-        const htmlText = await res.text();
-        const cfgMatch = htmlText.match(/const firebaseConfig\s*=\s*(\{[\s\S]*?\});/);
-        const firebaseConfig = cfgMatch ? eval('(' + cfgMatch[1] + ')') : {};
+        // Dùng chung cấu hình Firebase với hệ thống chính
+        const firebaseConfig = {
+            apiKey: "AIzaSyDi5gsOdE9tGOR6JQzMgw_9QscD-XBRNwk",
+            authDomain: "alook-26a1f.firebaseapp.com",
+            projectId: "alook-26a1f",
+            storageBucket: "alook-26a1f.appspot.com",
+            messagingSenderId: "201575321450",
+            appId: "1:201575321450:web:3f00cdd591af0d5e52df13"
+        };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -97,11 +101,16 @@
             const email = document.getElementById('loginEmail').value.trim();
             const pass = document.getElementById('loginPassword').value;
             const errEl = document.getElementById('loginError');
+            if (!email || !pass) {
+                errEl.innerText = 'Vui lòng nhập đầy đủ email và mật khẩu!';
+                errEl.classList.remove('hidden');
+                return;
+            }
             try {
                 await signInWithEmailAndPassword(auth, email, pass);
                 errEl.classList.add('hidden');
             } catch (e) {
-                errEl.innerText = 'Sai email hoặc mật khẩu!';
+                errEl.innerText = 'Đăng nhập thất bại: ' + (e.code || e.message);
                 errEl.classList.remove('hidden');
             }
         };
