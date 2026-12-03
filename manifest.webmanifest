@@ -1,6 +1,6 @@
 {
-  "name": "Bảo Trì NSG - Quản Trị Thiết Bị & CSVC",
-  "short_name": "Bảo Trì NSG",
+  "name": "NSG SMART FACILITY - Trường Cao Đẳng Bách Khoa Nam Sài Gòn",
+  "short_name": "NSG SMART FACILITY",
   "description": "Hệ thống phân công và giám sát tiến độ bảo trì thiết bị và cơ sở vật chất NSG",
   "start_url": "./index.html",
   "display": "standalone",

@@ -1,5 +1,5 @@
-// Service Worker cho Ứng dụng Bảo Trì NSG
-const CACHE_NAME = 'baotri-nsg-v2.5.0-smartclean';
+// Service Worker cho Ứng dụng NSG SMART FACILITY
+const CACHE_NAME = 'baotri-nsg-v2.5.1-facility';
 const STATIC_ASSETS = [
   './',
   './index.html',
