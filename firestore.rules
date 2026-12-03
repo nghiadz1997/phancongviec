@@ -125,7 +125,16 @@ service cloud.firestore {
     // 5.3. Phiên nhận ca / kết thúc ca (Smart Check-in) & Trực thay
     match /guard_checkins/{docId} {
       allow read: if isAuthenticated() && isGuardOrManager();
-      allow create, update: if isAuthenticated() && isGuardOrManager();
+      allow create: if isAuthenticated() && isGuardOrManager()
+        && request.resource.data.guardId == request.auth.uid
+        && request.resource.data.status in ['active', 'pending_approval'];
+      allow update: if isAuthenticated() && (
+        isManager() ||
+        (getUserRole() == 'baove'
+          && resource.data.guardId == request.auth.uid
+          && request.resource.data.status == 'ended'
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['approvedBy', 'approvedAt', 'isSubstitute', 'guardId']))
+      );
       allow delete: if isAuthenticated() && isAdmin();
     }
 

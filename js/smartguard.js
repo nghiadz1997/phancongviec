@@ -1,5 +1,5 @@
 import {
-    collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, serverTimestamp
+    collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, serverTimestamp, runTransaction
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 // ==========================================
@@ -801,12 +801,25 @@ window.endMyGuardShift = async () => {
     const uid = GuardState.auth?.currentUser?.uid || GuardState.currentUserData?.uid;
     const today = getTodayStr();
     const myCheckin = GuardState.checkins.find(c => c.guardId === uid && c.date === today && c.status !== 'ended');
-    if (!myCheckin) return;
-    await updateDoc(doc(GuardState.db, 'guard_checkins', myCheckin.id), {
-        status: 'ended',
-        endedAt: serverTimestamp()
-    });
-    window.showToast('Đã kết thúc ca trực!', 'success');
+    if (!myCheckin) {
+        window.showToast('Không có phiên trực nào đang mở!', 'warning');
+        return;
+    }
+    try {
+        const ref = doc(GuardState.db, 'guard_checkins', myCheckin.id);
+        await runTransaction(GuardState.db, async (transaction) => {
+            const snap = await transaction.get(ref);
+            if (!snap.exists()) throw new Error('Phiên trực không tồn tại!');
+            if (snap.data().status === 'ended') throw new Error('Phiên trực này đã được kết thúc trước đó!');
+            transaction.update(ref, {
+                status: 'ended',
+                endedAt: serverTimestamp()
+            });
+        });
+        window.showToast('Đã kết thúc ca trực!', 'success');
+    } catch (e) {
+        window.showToast(e.message || 'Lỗi kết thúc ca!', 'error');
+    }
 };
 
 // SOS Khẩn cấp
