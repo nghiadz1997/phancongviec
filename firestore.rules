@@ -7,106 +7,73 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function getUserData() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-    }
-
     function getUserRole() {
       return isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        ? getUserData().role 
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
         : 'guest';
     }
 
     function isAdmin() {
-      return request.auth.token.email == 'admin@nsg.edu.vn' || getUserRole() == 'admin';
+      return isAuthenticated() && (request.auth.token.email == 'admin@nsg.edu.vn' || getUserRole() == 'admin');
     }
 
     function isManager() {
       return isAdmin() || getUserRole() == 'truongphong' || getUserRole() == 'phophong';
     }
 
-    // 1. Quản lý danh sách người dùng (users)
-    match /users/{userId} {
-      // Bất kỳ ai đã đăng nhập đều có thể xem danh sách phân quyền
-      allow read: if isAuthenticated();
-      
-      // Chỉ Admin mới được phân quyền hoặc xóa tài khoản
-      allow create: if isAuthenticated() && (isAdmin() || request.auth.uid == userId);
-      allow update: if isAuthenticated() && (isAdmin() || (request.auth.uid == userId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])));
-      allow delete: if isAuthenticated() && isAdmin();
+    function isGuardOrManager() {
+      return isManager() || getUserRole() == 'baove';
     }
 
-    // 2. Quản lý danh sách công việc bảo trì (tasks)
+    // =========================================================================
+    // 1. DÀNH CHO BẢN ĐỒ NỘI BỘ CDBKNSG (Chống phá hoại bản đồ)
+    // =========================================================================
+    match /artifacts/{appId}/public/data/mapState/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && !request.auth.token.firebase.sign_in_provider.matches('anonymous')
+                   && request.auth.token.email == 'admin@nsg.edu.vn';
+    }
+
+    // =========================================================================
+    // 2. DÀNH CHO APP BẢO TRÌ & QUẢN TRỊ CSVC (https://qttbcsvc.vercel.app/)
+    // =========================================================================
     match /tasks/{taskId} {
-      // Cho phép đọc dữ liệu (Khách & Kỹ thuật viên xem lịch công việc)
       allow read: if true;
-
-      // Chỉ Trưởng phòng, Phó phòng và Admin mới được giao việc mới
-      allow create: if isAuthenticated() && isManager();
-
-      // Cập nhật công việc:
-      // - Manager / Admin: Được sửa toàn bộ trường
-      // - Nhân viên / Khách: Chỉ được sửa tiến độ (trangThai, ketQua, ghiChu, ngayHoanThanh, anhNghiemThu, updatedAt)
-      allow update: if isManager() || (
-        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-          'khuVuc', 'donVi', 'noiDung', 'nguoiPhuTrach', 'ngayGiao', 'gioGiao', 'hanHoanThanh', 'gioHan', 'mucDoUuTien', 'hangMuc'
-        ])
-      );
-
-      // Chỉ Admin mới được xóa công việc
-      allow delete: if isAuthenticated() && isAdmin();
+      allow write: if true;
     }
 
-    // 3. Quản lý phiếu kiểm tra vệ sinh / tạp vụ cũ (cleaning_checks)
-    match /cleaning_checks/{checkId} {
+    match /users/{userId} {
       allow read: if true;
-      allow create, update: if true;
-      allow delete: if isAuthenticated() && (isManager() || isAdmin());
+      allow write: if true;
     }
 
-    // 4. MODULE NSG SMART CLEAN (Chỉ Ban Quản Lý: Admin, Trưởng Phòng, Phó Phòng)
-    // 4.1. Hồ sơ nhân viên vệ sinh
+    // =========================================================================
+    // 3. MODULE CÔNG VIỆC TẠP VỤ (NSG SMART CLEAN)
+    // =========================================================================
     match /clean_staff/{staffId} {
-      allow read: if isAuthenticated() && isManager();
-      allow write: if isAuthenticated() && isManager();
+      allow read, write: if isAuthenticated() && isManager();
     }
-
-    // 4.2. Danh mục công việc cố định
     match /clean_recurring_tasks/{taskId} {
-      allow read: if isAuthenticated() && isManager();
-      allow write: if isAuthenticated() && isManager();
+      allow read, write: if isAuthenticated() && isManager();
     }
-
-    // 4.3. Công việc phát sinh
     match /clean_adhoc_tasks/{taskId} {
-      allow read: if isAuthenticated() && isManager();
-      allow write: if isAuthenticated() && isManager();
+      allow read, write: if isAuthenticated() && isManager();
     }
-
-    // 4.4. Lịch sử kiểm tra thực tế và checklist
     match /clean_inspections/{inspId} {
-      allow read: if isAuthenticated() && isManager();
-      allow write: if isAuthenticated() && isManager();
+      allow read, write: if isAuthenticated() && isManager();
     }
-
-    // 4.5. Đánh giá KPI nhân viên hàng tháng
     match /clean_kpi_monthly/{kpiId} {
-      allow read: if isAuthenticated() && isManager();
-      allow write: if isAuthenticated() && isManager();
+      allow read, write: if isAuthenticated() && isManager();
     }
-
-    // 4.6. Cấu hình trọng số và cài đặt hệ thống Smart Clean (Chỉ Admin điều chỉnh)
     match /clean_settings/{settingId} {
       allow read: if isAuthenticated() && isManager();
       allow write: if isAuthenticated() && isAdmin();
     }
 
-    // 5. MODULE CÔNG VIỆC BẢO VỆ (NSG SMART GUARD)
-    function isGuardOrManager() {
-      return isManager() || getUserRole() == 'baove';
-    }
-
-    // 5.1. Cơ sở & Chốt tuần tra QR/GPS
+    // =========================================================================
+    // 4. MODULE CÔNG VIỆC BẢO VỆ (NSG SMART GUARD)
+    // =========================================================================
     match /guard_campuses/{docId} {
       allow read: if isAuthenticated() && isGuardOrManager();
       allow write: if isAuthenticated() && isManager();
@@ -115,14 +82,10 @@ service cloud.firestore {
       allow read: if isAuthenticated() && isGuardOrManager();
       allow write: if isAuthenticated() && isManager();
     }
-
-    // 5.2. Lịch phân công ca trực 24H & Định biên
     match /guard_shifts/{docId} {
       allow read: if isAuthenticated() && isGuardOrManager();
       allow write: if isAuthenticated() && isManager();
     }
-
-    // 5.3. Phiên nhận ca / kết thúc ca (Smart Check-in) & Trực thay
     match /guard_checkins/{docId} {
       allow read: if isAuthenticated() && isGuardOrManager();
       allow create: if isAuthenticated() && isGuardOrManager()
@@ -137,27 +100,22 @@ service cloud.firestore {
       );
       allow delete: if isAuthenticated() && isAdmin();
     }
-
-    // 5.4. Nhật ký tuần tra QR & GPS (bất biến - không ghi đè)
     match /guard_patrols/{docId} {
       allow read: if isAuthenticated() && isGuardOrManager();
       allow create: if isAuthenticated() && isGuardOrManager();
       allow update, delete: if isAuthenticated() && isAdmin();
     }
-
-    // 5.5. Báo sự cố khẩn cấp (SOS)
-    match /guard_sos/{docId} {
-      allow read: if isAuthenticated() && isGuardOrManager();
-      allow create: if isAuthenticated() && isGuardOrManager();
-      allow update: if isAuthenticated() && isManager();
-      allow delete: if isAuthenticated() && isAdmin();
-    }
-
-    // 5.6. Nhật ký kiểm toán phê duyệt / thay đổi ca
     match /guard_audit_logs/{docId} {
       allow read: if isAuthenticated() && isManager();
       allow create: if isAuthenticated() && isGuardOrManager();
       allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // 5. CÁC COLLECTION KHÁC (Dự phòng)
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if request.auth != null;
     }
   }
 }
