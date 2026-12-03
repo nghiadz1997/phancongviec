@@ -634,107 +634,149 @@
 
                 
                 <!-- VIEW 6: CÔNG VIỆC BẢO VỆ (NSG SMART GUARD) -->
-                <div id="view-smartguard" class="hidden flex flex-col space-y-5">
-                    <!-- Banner -->
-                    <div class="bg-gradient-to-r from-indigo-900 via-slate-800 to-slate-900 rounded-3xl p-5 sm:p-6 text-white shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-2xl shrink-0">🛡️</div>
-                            <div>
-                                <span class="bg-indigo-400/20 text-indigo-200 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">NSG SMART GUARD</span>
-                                <h3 class="text-lg sm:text-xl font-black mt-1">Công Việc Bảo Vệ & Tuần Tra QR/GPS</h3>
-                                <p class="text-xs text-slate-300">Smart Check-in 24H, Tuần tra chống gian lận ≤ 20m, Bản đồ 4 màu & SOS khẩn cấp.</p>
+                <div id="view-smartguard" class="hidden rounded-3xl bg-[#0b1120] text-slate-100 border border-slate-800 shadow-2xl overflow-hidden">
+                    <div class="flex flex-col lg:flex-row min-h-[680px]">
+                        <!-- Sidebar Trái -->
+                        <aside id="sg-admin-nav" class="w-full lg:w-64 bg-[#0f172a] border-b lg:border-b-0 lg:border-r border-slate-800 p-4 flex flex-col justify-between shrink-0">
+                            <div class="space-y-5">
+                                <div>
+                                    <p class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider px-3 mb-2">TỔNG QUAN</p>
+                                    <div class="space-y-1">
+                                        <button onclick="window.switchSmartGuardSubTab('dashboard')" id="sg-tab-dashboard" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 text-white flex items-center gap-2.5 cursor-pointer">📊 Dashboard Realtime</button>
+                                        <button onclick="window.openGuardScanner('patrol')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 flex items-center justify-between cursor-pointer"><span>📷 Tuần tra & Quét QR</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Quét</span></button>
+                                        <button onclick="window.switchSmartGuardSubTab('map')" id="sg-tab-map" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">📍 Bản đồ tuần tra</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider px-3 mb-2">ĐIỀU HÀNH & LẬP LỊCH</p>
+                                    <div class="space-y-1">
+                                        <button onclick="window.switchSmartGuardSubTab('shifts')" id="sg-tab-shifts" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">📅 Quản lý Ca trực</button>
+                                        <button onclick="window.switchSmartGuardSubTab('checkin')" id="sg-tab-checkin" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">✅ Smart Check-in & Duyệt</button>
+                                        <button onclick="window.switchSmartGuardSubTab('campuses')" id="sg-tab-campuses" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">🧭 Điểm tuần tra & QR</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider px-3 mb-2">AN NINH & GIÁM SÁT</p>
+                                    <div class="space-y-1">
+                                        <button onclick="window.switchSmartGuardSubTab('patrol_logs')" id="sg-tab-patrol_logs" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">📜 Nhật ký tuần tra</button>
+                                        <button onclick="window.switchSmartGuardSubTab('reports')" id="sg-tab-reports" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">📈 Báo cáo & Xuất Excel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-slate-800 text-[10px] text-slate-400">
+                                <p class="font-bold text-slate-200">Smart Security Patrol</p>
+                                <p>Xác thực GPS & QR Code Server-side</p>
+                                <p class="text-emerald-400 mt-1">● WGS-84 Haversine Engine</p>
+                            </div>
+                        </aside>
+
+                        <!-- Nội dung chính bên phải -->
+                        <div class="flex-1 p-4 sm:p-6 space-y-5 overflow-x-hidden">
+                            <!-- GIAO DIỆN MOBILE APP CHO BẢO VỆ -->
+                            <div id="sg-view-mobile_guard" class="hidden flex flex-col space-y-4">
+                                <div id="sg-mobile-shift-status"></div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <button id="sg-btn-mobile-checkin" onclick="window.openGuardScanner('checkin')" class="py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold rounded-2xl text-sm shadow-md">📷 Quét QR Nhận Ca</button>
+                                    <button id="sg-btn-mobile-patrol" onclick="window.openGuardScanner('patrol')" class="py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-2xl text-sm shadow-md">📍 Quét QR Tuần Tra (≤ 20m)</button>
+                                    <button id="sg-btn-mobile-endshift" onclick="window.endMyGuardShift()" class="hidden py-3.5 px-4 bg-slate-700 hover:bg-slate-600 text-white font-extrabold rounded-2xl text-sm shadow-md">⏹️ Kết Thúc Ca 1 Chạm</button>
+                                </div>
+                                <div class="bg-[#0f172a] p-4 rounded-2xl border border-slate-800">
+                                    <h4 class="font-extrabold text-sm text-white mb-3">📋 Tiến Độ Tuần Tra Hôm Nay</h4>
+                                    <div id="sg-mobile-patrol-progress" class="space-y-2"></div>
+                                </div>
+                                <div class="bg-[#0f172a] p-4 rounded-2xl border border-slate-800">
+                                    <h4 class="font-extrabold text-sm text-white mb-3">👥 Đồng Nghiệp Đang Trực Hôm Nay</h4>
+                                    <div id="sg-mobile-colleagues" class="space-y-2"></div>
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW: DASHBOARD REALTIME -->
+                            <div id="sg-view-dashboard" class="space-y-5">
+                                <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                                    <div>
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">● Realtime Giám sát Trực tiếp</span>
+                                        <h3 class="text-lg sm:text-xl font-black text-white mt-2">Trung tâm Điều Hành & Giám Sát Tuần Tra</h3>
+                                        <p class="text-xs text-slate-400 mt-0.5">Trường Cao Đẳng Bách Khoa Nam Sài Gòn • 47 Cao Lỗ, Phường 4, Quận 8, TP.HCM</p>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="window.openGuardScanner('patrol')" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs rounded-xl shadow cursor-pointer">📷 Quét QR Tuần Tra</button>
+                                        <button onclick="window.switchSmartGuardSubTab('map')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs rounded-xl cursor-pointer">📍 Bàn đồ Trực quan</button>
+                                    </div>
+                                </div>
+
+                                <div id="sg-overdue-banner" class="hidden p-4 rounded-2xl bg-rose-600 text-white shadow-md"></div>
+
+                                <!-- Tình hình trực ca 6 nhóm -->
+                                <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-4">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <h4 class="font-extrabold text-sm text-white">Tình Hình Trực Ca & Lưu Trú Hôm Nay</h4>
+                                            <p class="text-[11px] text-slate-400">Tổng hợp theo từng cơ sở • Cảnh báo thiếu định biên, chưa nhận ca, chờ bàn giao</p>
+                                        </div>
+                                        <button onclick="window.switchSmartGuardSubTab('shifts')" class="text-xs font-bold text-emerald-400 hover:underline cursor-pointer">Điều phối ca trực ↗</button>
+                                    </div>
+                                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                                        <div class="bg-[#0b1120] p-3.5 rounded-xl border border-slate-800"><p class="text-[11px] text-slate-400">Được phân công</p><p id="sg-stat-assigned" class="text-2xl font-black text-white mt-1">0</p></div>
+                                        <div class="bg-[#0b1120] p-3.5 rounded-xl border border-emerald-900/50"><p class="text-[11px] text-emerald-400">Thực tế đang trực</p><p id="sg-stat-active" class="text-2xl font-black text-emerald-400 mt-1">0</p></div>
+                                        <div class="bg-[#0b1120] p-3.5 rounded-xl border border-blue-900/50"><p class="text-[11px] text-blue-400">Trực thay</p><p id="sg-stat-sub" class="text-2xl font-black text-blue-400 mt-1">0</p></div>
+                                        <div class="bg-[#0b1120] p-3.5 rounded-xl border border-orange-900/50"><p class="text-[11px] text-orange-400">Chờ duyệt</p><p id="sg-stat-pending" class="text-2xl font-black text-orange-400 mt-1">0</p></div>
+                                        <div class="bg-[#0b1120] p-3.5 rounded-xl border border-rose-900/50"><p class="text-[11px] text-rose-400">Chưa nhận ca</p><p id="sg-stat-notcheckin" class="text-2xl font-black text-rose-400 mt-1">0</p></div>
+                                        <div class="bg-[#0b1120] p-3.5 rounded-xl border border-slate-800"><p class="text-[11px] text-slate-400">Đã kết thúc ca</p><p id="sg-stat-ended" class="text-2xl font-black text-slate-300 mt-1">0</p></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW: BẢN ĐỒ 4 MÀU -->
+                            <div id="sg-view-map" class="hidden space-y-4">
+                                <div class="bg-[#0f172a] p-4 rounded-2xl border border-slate-800 flex flex-wrap gap-2 items-center">
+                                    <input type="date" id="sg-map-date" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl">
+                                    <select id="sg-map-campus" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl"><option value="all">Tất cả cơ sở</option></select>
+                                    <select id="sg-map-shift" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl"><option value="all">Tất cả ca</option><option value="Ca 24H">Ca 24H</option><option value="Kíp 1">Kíp 1</option><option value="Kíp 2">Kíp 2</option></select>
+                                </div>
+                                <div id="sg-map-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                            </div>
+
+                            <!-- SUB-VIEW: SMART CHECK-IN -->
+                            <div id="sg-view-checkin" class="hidden bg-white text-slate-800 rounded-2xl border border-slate-200 overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày</th><th class="p-3">Bảo vệ</th><th class="p-3">Cơ sở</th><th class="p-3">Ca</th><th class="p-3">Trạng thái</th><th class="p-3 text-right">Thao tác</th></tr></thead>
+                                    <tbody id="sg-checkin-table-body"></tbody>
+                                </table>
+                            </div>
+
+                            <!-- SUB-VIEW: CA TRỰC 24H -->
+                            <div id="sg-view-shifts" class="hidden space-y-3">
+                                <div class="bg-[#0f172a] p-4 rounded-2xl border border-slate-800 flex justify-between items-center">
+                                    <label class="flex items-center gap-2 text-xs font-bold text-slate-200"><input type="checkbox" id="sg-hide-offduty" checked onchange="window.renderSmartGuardUI()"> Ẩn người nghỉ ca (off_duty)</label>
+                                    <button onclick="window.openAddShiftModal()" class="px-4 py-2 bg-emerald-500 text-white text-xs font-bold rounded-xl cursor-pointer">+ Phân Ca 24H</button>
+                                </div>
+                                <div class="bg-white text-slate-800 rounded-2xl border border-slate-200 overflow-x-auto">
+                                    <table class="w-full text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày</th><th class="p-3">Bảo vệ</th><th class="p-3">Cơ sở</th><th class="p-3">Ca trực</th><th class="p-3">Trạng thái</th></tr></thead><tbody id="sg-shifts-table-body"></tbody></table>
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW: CƠ SỞ & CHỐT QR -->
+                            <div id="sg-view-campuses" class="hidden space-y-4">
+                                <h4 class="font-extrabold text-sm text-white">Danh Sách Cơ Sở & QR Check-in</h4>
+                                <div id="sg-campuses-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-800"></div>
+                                <div class="flex justify-between items-center pt-2"><h4 class="font-extrabold text-sm text-white">Chốt Tuần Tra QR/GPS (≤ 20m)</h4><button onclick="window.openAddCheckpointModal()" class="px-4 py-2 bg-emerald-500 text-white text-xs font-bold rounded-xl cursor-pointer">+ Thêm Chốt QR</button></div>
+                                <div id="sg-checkpoints-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-800"></div>
+                            </div>
+
+                            <!-- SUB-VIEW: NHẬT KÝ TUẦN TRA -->
+                            <div id="sg-view-patrol_logs" class="hidden bg-white text-slate-800 rounded-2xl border border-slate-200 overflow-x-auto">
+                                <table class="w-full text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Thời gian</th><th class="p-3">Bảo vệ</th><th class="p-3">Chốt</th><th class="p-3">Ca</th><th class="p-3">GPS / Khoảng cách</th></tr></thead><tbody id="sg-patrol-logs-body"></tbody></table>
+                            </div>
+
+                            <!-- SUB-VIEW: BÁO CÁO & EXCEL -->
+                            <div id="sg-view-reports" class="hidden space-y-3">
+                                <div class="flex justify-end"><button onclick="window.exportSmartGuardExcel()" class="px-4 py-2 bg-emerald-500 text-white text-xs font-bold rounded-xl cursor-pointer">📥 Xuất Excel (.xlsx)</button></div>
+                                <div class="bg-white text-slate-800 rounded-2xl border border-slate-200 overflow-x-auto">
+                                    <table class="w-full text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Bảo vệ</th><th class="p-3">Tổng ca trực</th><th class="p-3">Tổng lượt tuần tra</th></tr></thead><tbody id="sg-monthly-report-body"></tbody></table>
+                                </div>
                             </div>
                         </div>
-                        <button onclick="window.openGuardSosModal()" class="hidden">🚨</button>
                     </div>
-
-                    <!-- GIAO DIỆN MOBILE APP CHO BẢO VỆ -->
-                    <div id="sg-view-mobile_guard" class="hidden flex flex-col space-y-4">
-                        <div id="sg-mobile-shift-status"></div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <button id="sg-btn-mobile-checkin" onclick="window.openGuardScanner('checkin')" class="py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl text-sm shadow-md">📷 Quét QR Nhận Ca</button>
-                            <button id="sg-btn-mobile-patrol" onclick="window.openGuardScanner('patrol')" class="py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl text-sm shadow-md">📍 Quét QR Tuần Tra (≤ 20m)</button>
-                            <button id="sg-btn-mobile-endshift" onclick="window.endMyGuardShift()" class="hidden py-3.5 px-4 bg-slate-700 hover:bg-slate-800 text-white font-extrabold rounded-2xl text-sm shadow-md">⏹️ Kết Thúc Ca 1 Chạm</button>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                            <h4 class="font-extrabold text-sm text-slate-800 mb-3">📋 Tiến Độ Tuần Tra Hôm Nay (Reset 00:00)</h4>
-                            <div id="sg-mobile-patrol-progress" class="space-y-2"></div>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                            <h4 class="font-extrabold text-sm text-slate-800 mb-3">👥 Đồng Nghiệp Đang Trực Hôm Nay</h4>
-                            <div id="sg-mobile-colleagues" class="space-y-2"></div>
-                        </div>
-                    </div>
-
-                    <!-- THANH ĐIỀU HƯỚNG QUẢN LÝ / ADMIN -->
-                    <div id="sg-admin-nav" class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                        <button onclick="window.switchSmartGuardSubTab('dashboard')" id="sg-tab-dashboard" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white whitespace-nowrap cursor-pointer">📊 Tổng Quan 6 Nhóm</button>
-                        <button onclick="window.switchSmartGuardSubTab('map')" id="sg-tab-map" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">🗺️ Bản Đồ 4 Màu</button>
-                        <button onclick="window.switchSmartGuardSubTab('checkin')" id="sg-tab-checkin" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">✅ Smart Check-in & Duyệt</button>
-                        <button onclick="window.switchSmartGuardSubTab('shifts')" id="sg-tab-shifts" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">🕒 Ca Trực 24H & Định Biên</button>
-                        <button onclick="window.switchSmartGuardSubTab('campuses')" id="sg-tab-campuses" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">🏢 Cơ Sở & Chốt QR</button>
-                        <button onclick="window.switchSmartGuardSubTab('patrol_logs')" id="sg-tab-patrol_logs" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">📜 Nhật Ký Tuần Tra</button>
-                        <button onclick="window.switchSmartGuardSubTab('reports')" id="sg-tab-reports" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">📈 Báo Cáo & Excel</button>
-                    </div>
-
-                    <!-- SUB-VIEWS ADMIN / MANAGER -->
-                    <div id="sg-view-dashboard" class="space-y-4">
-                        <div id="sg-overdue-banner" class="hidden p-4 rounded-2xl bg-rose-600 text-white shadow-md"></div>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                            <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-[11px] text-slate-500 font-bold">Được phân công</p><p id="sg-stat-assigned" class="text-2xl font-black text-slate-800 mt-1">0</p></div>
-                            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200"><p class="text-[11px] text-emerald-700 font-bold">Thực tế đang trực</p><p id="sg-stat-active" class="text-2xl font-black text-emerald-700 mt-1">0</p></div>
-                            <div class="bg-blue-50 p-4 rounded-2xl border border-blue-200"><p class="text-[11px] text-blue-700 font-bold">Trực thay</p><p id="sg-stat-sub" class="text-2xl font-black text-blue-700 mt-1">0</p></div>
-                            <div class="bg-orange-50 p-4 rounded-2xl border border-orange-200"><p class="text-[11px] text-orange-700 font-bold">Chờ duyệt</p><p id="sg-stat-pending" class="text-2xl font-black text-orange-700 mt-1">0</p></div>
-                            <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200"><p class="text-[11px] text-rose-700 font-bold">Chưa nhận ca</p><p id="sg-stat-notcheckin" class="text-2xl font-black text-rose-700 mt-1">0</p></div>
-                            <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200"><p class="text-[11px] text-slate-600 font-bold">Đã kết thúc ca</p><p id="sg-stat-ended" class="text-2xl font-black text-slate-700 mt-1">0</p></div>
-                        </div>
-                    </div>
-
-                    <div id="sg-view-map" class="hidden space-y-4">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap gap-2 items-center">
-                            <input type="date" id="sg-map-date" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl">
-                            <select id="sg-map-campus" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white"><option value="all">Tất cả cơ sở</option></select>
-                            <select id="sg-map-shift" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white"><option value="all">Tất cả ca</option><option value="Ca 24H">Ca 24H</option><option value="Kíp 1">Kíp 1</option><option value="Kíp 2">Kíp 2</option></select>
-                        </div>
-                        <div id="sg-map-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-                    </div>
-
-                    <div id="sg-view-checkin" class="hidden bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày</th><th class="p-3">Bảo vệ</th><th class="p-3">Cơ sở</th><th class="p-3">Ca</th><th class="p-3">Trạng thái</th><th class="p-3 text-right">Thao tác</th></tr></thead>
-                            <tbody id="sg-checkin-table-body"></tbody>
-                        </table>
-                    </div>
-
-                    <div id="sg-view-shifts" class="hidden space-y-3">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center">
-                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sg-hide-offduty" checked onchange="window.renderSmartGuardUI()"> Ẩn người nghỉ ca (off_duty)</label>
-                            <button onclick="window.openAddShiftModal()" class="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl">+ Phân Ca 24H</button>
-                        </div>
-                        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-                            <table class="w-full text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày</th><th class="p-3">Bảo vệ</th><th class="p-3">Cơ sở</th><th class="p-3">Ca trực</th><th class="p-3">Trạng thái</th></tr></thead><tbody id="sg-shifts-table-body"></tbody></table>
-                        </div>
-                    </div>
-
-                    <div id="sg-view-campuses" class="hidden space-y-4">
-                        <div class="flex justify-between items-center"><h4 class="font-extrabold text-sm text-slate-800">Danh Sách Cơ Sở & QR Check-in</h4></div>
-                        <div id="sg-campuses-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                        <div class="flex justify-between items-center pt-2"><h4 class="font-extrabold text-sm text-slate-800">Chốt Tuần Tra QR/GPS (≤ 20m)</h4><button onclick="window.openAddCheckpointModal()" class="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl">+ Thêm Chốt QR</button></div>
-                        <div id="sg-checkpoints-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                    </div>
-
-                    <div id="sg-view-patrol_logs" class="hidden bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-                        <table class="w-full text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Thời gian</th><th class="p-3">Bảo vệ</th><th class="p-3">Chốt</th><th class="p-3">Ca</th><th class="p-3">GPS / Khoảng cách</th></tr></thead><tbody id="sg-patrol-logs-body"></tbody></table>
-                    </div>
-
-                    <div id="sg-view-reports" class="hidden space-y-3">
-                        <div class="flex justify-end"><button onclick="window.exportSmartGuardExcel()" class="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl">📥 Xuất Excel (.xlsx)</button></div>
-                        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-                            <table class="w-full text-left"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Bảo vệ</th><th class="p-3">Tổng ca trực</th><th class="p-3">Tổng lượt tuần tra</th></tr></thead><tbody id="sg-monthly-report-body"></tbody></table>
-                        </div>
-                    </div>
-
-                    <div id="sg-view-sos" class="hidden space-y-3"><div id="sg-sos-list" class="space-y-3"></div></div>
                 </div>
 
                 <!-- VIEW 5: NSG SMART CLEAN (QUẢN LÝ VỆ SINH & ĐÁNH GIÁ KPI) -->
