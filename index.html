@@ -726,12 +726,23 @@
                                 </div>
                             </div>
 
-                            <!-- SUB-VIEW: BẢN ĐỒ 4 MÀU -->
+                            <!-- SUB-VIEW: BẢN ĐỒ 4 MÀU (GOOGLE MAPS) -->
                             <div id="sg-view-map" class="hidden space-y-4">
-                                <div class="bg-[#0f172a] p-4 rounded-2xl border border-slate-800 flex flex-wrap gap-2 items-center">
-                                    <input type="date" id="sg-map-date" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl">
-                                    <select id="sg-map-campus" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl"><option value="all">Tất cả cơ sở</option></select>
-                                    <select id="sg-map-shift" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl"><option value="all">Tất cả ca</option><option value="Ca 24H">Ca 24H</option><option value="Kíp 1">Kíp 1</option><option value="Kíp 2">Kíp 2</option></select>
+                                <div class="bg-[#0f172a] p-4 rounded-2xl border border-slate-800 flex flex-wrap gap-2 items-center justify-between">
+                                    <div class="flex flex-wrap gap-2 items-center">
+                                        <input type="date" id="sg-map-date" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl">
+                                        <select id="sg-map-campus" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl"><option value="all">Tất cả cơ sở</option></select>
+                                        <select id="sg-map-shift" onchange="window.renderSmartGuardUI()" class="px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-xl"><option value="all">Tất cả ca</option><option value="Ca 24H">Ca 24H</option><option value="Kíp 1">Kíp 1</option><option value="Kíp 2">Kíp 2</option></select>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2 text-[10px] font-bold">
+                                        <span class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">🟢 Đã quét</span>
+                                        <span class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300">🔴 Chưa quét / Quá hạn</span>
+                                        <span class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300">🟠 Gần đến hạn</span>
+                                        <span class="px-2 py-1 rounded-lg bg-slate-700 text-slate-300">⚫ Chưa phân công</span>
+                                    </div>
+                                </div>
+                                <div class="bg-[#0f172a] rounded-2xl border border-slate-800 overflow-hidden">
+                                    <iframe id="sg-gmaps-iframe" src="https://maps.google.com/maps?q=10.7326,106.6789&z=17&output=embed" class="w-full h-[380px] border-0" loading="lazy" allowfullscreen></iframe>
                                 </div>
                                 <div id="sg-map-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                             </div>

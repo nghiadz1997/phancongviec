@@ -342,6 +342,13 @@ function renderGuardDashboard() {
 // ==========================================
 // 7. BẢN ĐỒ 4 MÀU & BỘ LỌC
 // ==========================================
+window.focusGuardGoogleMap = (lat, lng) => {
+    const iframe = document.getElementById('sg-gmaps-iframe');
+    if (iframe && lat && lng) {
+        iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&z=18&output=embed`;
+    }
+};
+
 function renderGuardMap() {
     const dateVal = document.getElementById('sg-map-date')?.value || getTodayStr();
     const campusFilter = document.getElementById('sg-map-campus')?.value || 'all';
@@ -356,6 +363,14 @@ function renderGuardMap() {
             opt.textContent = c.name;
             campusSelect.appendChild(opt);
         });
+    }
+
+    // Cập nhật Google Maps theo cơ sở đang chọn
+    if (campusFilter !== 'all') {
+        const selectedCampus = GuardState.campuses.find(c => c.id === campusFilter);
+        if (selectedCampus?.lat && selectedCampus?.lng) {
+            window.focusGuardGoogleMap(selectedCampus.lat, selectedCampus.lng);
+        }
     }
 
     const patrolsOnDate = GuardState.patrols.filter(p =>
@@ -407,9 +422,10 @@ function renderGuardMap() {
                     <p class="text-[11px] opacity-80">${campus?.name || '—'}</p>
                     <p class="text-[10px] font-mono opacity-70 mt-1">GPS: ${cp.lat}, ${cp.lng}</p>
                 </div>
-                <a href="${gmapsUrl}" target="_blank" class="text-[11px] font-bold underline mt-1 inline-flex items-center gap-1">
-                    📍 Mở Google Maps ↗
-                </a>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                    <button onclick="window.focusGuardGoogleMap(${cp.lat}, ${cp.lng})" class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">🎯 Xem trên bản đồ</button>
+                    <a href="${gmapsUrl}" target="_blank" class="text-[11px] font-bold underline inline-flex items-center gap-1">Mở Google Maps ↗</a>
+                </div>
             </div>`;
     }).join('');
 }
