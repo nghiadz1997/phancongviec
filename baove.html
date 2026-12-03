@@ -37,12 +37,19 @@
 
     <!-- Guard Workspace -->
     <main id="appSection" class="hidden flex-1 p-4 max-w-lg mx-auto w-full space-y-4 pb-10">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
-            <div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-start justify-between gap-3">
+            <div class="space-y-1">
                 <p class="text-[11px] text-slate-400">Nhân viên trực</p>
                 <p id="guardUserName" class="text-base font-black text-white">—</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">🛡️ Nhân Viên Bảo Vệ</span>
+                    <span id="guardCampusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">🏢 Cơ sở chính</span>
+                </div>
             </div>
-            <span id="todayBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"></span>
+            <div class="text-right shrink-0">
+                <p class="text-[10px] text-slate-400 mb-1">Ngày trực</p>
+                <span id="todayBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-emerald-300 border border-slate-700"></span>
+            </div>
         </div>
 
         <div id="shiftStatusBox"></div>
@@ -125,11 +132,12 @@
                 return;
             }
             const snap = await getDoc(doc(db, 'users', user.uid));
-            const userData = snap.exists() ? { uid: user.uid, ...snap.data() } : { uid: user.uid, fullName: user.email, role: 'baove' };
+            const userData = snap.exists() ? { uid: user.uid, ...snap.data() } : { uid: user.uid, fullName: 'Nhân Viên Bảo Vệ', role: 'baove' };
             document.getElementById('loginSection').classList.add('hidden');
             document.getElementById('appSection').classList.remove('hidden');
             document.getElementById('btnLogout').classList.remove('hidden');
-            document.getElementById('guardUserName').innerText = userData.fullName || user.email;
+            document.getElementById('guardUserName').innerText = userData.fullName || userData.name || 'Nhân Viên Bảo Vệ';
+            document.getElementById('guardCampusBadge').innerText = '🏢 ' + (userData.campus || 'Cơ sở chính');
             document.getElementById('todayBadge').innerText = new Date().toLocaleDateString('vi-VN');
             initSmartGuardModule(userData, db, auth);
         });
