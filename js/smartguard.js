@@ -475,26 +475,78 @@ window.approveSubstituteCheckin = async (checkinId, isApproved) => {
 // ==========================================
 // 9. QUẢN LÝ CA TRỰC 24H & ĐỊNH BIÊN
 // ==========================================
+window.shiftChangeDate = (delta) => {
+    const picker = document.getElementById('sg-shift-date-picker');
+    const cur = picker?.value ? new Date(picker.value) : new Date();
+    cur.setDate(cur.getDate() + delta);
+    if (picker) picker.value = cur.toISOString().split('T')[0];
+    renderSmartGuardUI();
+};
+
+window.shiftSetToday = () => {
+    const picker = document.getElementById('sg-shift-date-picker');
+    if (picker) picker.value = getTodayStr();
+    renderSmartGuardUI();
+};
+
 function renderGuardShifts() {
+    const picker = document.getElementById('sg-shift-date-picker');
+    if (picker && !picker.value) picker.value = getTodayStr();
+    const targetDate = picker?.value || getTodayStr();
+
+    const shiftsOnDate = GuardState.shifts.filter(s => s.date === targetDate);
+    const hideOffDuty = document.getElementById('sg-hide-offduty')?.checked ?? true;
+    const filtered = shiftsOnDate.filter(s => !hideOffDuty || s.status !== 'off_duty');
+
+    const activeCheckins = GuardState.checkins.filter(c => c.date === targetDate && c.status === 'active').length;
+    const handoverCount = GuardState.checkins.filter(c => c.date === targetDate && c.status === 'pending_approval').length;
+
+    const shortages = GuardState.campuses.filter(c => {
+        const assigned = shiftsOnDate.filter(s => s.campusId === c.id && s.status !== 'off_duty').length;
+        return assigned < (c.quotaPerShift || 1);
+    });
+
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+    setTxt('sg-shift-stat-assigned', filtered.length);
+    setTxt('sg-shift-stat-date', `Ngày ${targetDate}`);
+    setTxt('sg-shift-stat-active', activeCheckins);
+    setTxt('sg-shift-stat-handover', handoverCount);
+    setTxt('sg-shift-stat-shortage', shortages.length);
+
+    const alertEl = document.getElementById('sg-shift-shortage-alert');
+    if (alertEl) {
+        if (shortages.length > 0) {
+            alertEl.classList.remove('hidden');
+            alertEl.innerHTML = `
+                <p class="text-xs font-extrabold text-amber-400">⚠️ Cảnh báo điều phối cần xử lý (${shortages.length}):</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    ${shortages.map(c => `
+                        <div class="p-3 rounded-xl bg-amber-950/50 border border-amber-800/60 text-xs">
+                            <p class="font-bold text-amber-300">Cơ sở chưa đủ lịch trực: ${c.name}</p>
+                            <p class="text-[11px] text-amber-200/80 mt-0.5">Cần ${c.quotaPerShift || 1} bảo vệ nhưng chưa phân công đủ cho ngày ${targetDate}.</p>
+                        </div>`).join('')}
+                </div>`;
+        } else {
+            alertEl.classList.add('hidden');
+        }
+    }
+
     const listEl = document.getElementById('sg-shifts-table-body');
     if (!listEl) return;
 
-    const hideOffDuty = document.getElementById('sg-hide-offduty')?.checked ?? true;
-    const filtered = GuardState.shifts.filter(s => !hideOffDuty || s.status !== 'off_duty');
-
     if (filtered.length === 0) {
-        listEl.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 text-xs italic">Chưa có lịch phân công ca trực.</td></tr>`;
+        listEl.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 text-xs italic">Chưa có lịch phân công ca trực cho ngày ${targetDate}.</td></tr>`;
         return;
     }
 
     listEl.innerHTML = filtered.map(s => `
-        <tr class="border-b border-slate-100 text-xs">
+        <tr class="border-b border-slate-800 text-xs">
             <td class="p-3 font-semibold">${s.date}</td>
-            <td class="p-3 font-bold">${s.guardName}</td>
+            <td class="p-3 font-bold text-white">${s.guardName}</td>
             <td class="p-3">${s.campusName}</td>
             <td class="p-3">${SHIFT_TYPES[s.shiftType]?.short || s.shiftType}</td>
             <td class="p-3">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'off_duty' ? 'bg-slate-200 text-slate-600' : 'bg-emerald-100 text-emerald-700'}">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'off_duty' ? 'bg-slate-800 text-slate-400' : 'bg-emerald-500/20 text-emerald-300'}">
                     ${s.status === 'off_duty' ? 'Nghỉ ca' : 'Đang trực'}
                 </span>
             </td>
