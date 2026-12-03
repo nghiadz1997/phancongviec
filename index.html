@@ -2587,11 +2587,19 @@
                 btnCreateQuick?.classList.add('hidden');
                 tabSmartClean?.classList.add('hidden');
                 if (role === 'baove') {
+                    ['dashboard', 'tasks', 'tree-tasks', 'analytics'].forEach(t => {
+                        document.getElementById(`tab-${t}`)?.classList.add('hidden');
+                        document.getElementById(`mTab-${t}`)?.classList.add('hidden');
+                    });
                     tabSmartGuard?.classList.remove('hidden');
                     mTabSmartGuard?.classList.remove('hidden');
                     if (typeof initSmartGuardModule === 'function') initSmartGuardModule(currentUserData, db, auth);
                     switchTab('smartguard');
                 } else {
+                    ['dashboard', 'tasks', 'tree-tasks', 'analytics'].forEach(t => {
+                        document.getElementById(`tab-${t}`)?.classList.remove('hidden');
+                        document.getElementById(`mTab-${t}`)?.classList.remove('hidden');
+                    });
                     tabSmartGuard?.classList.add('hidden');
                     mTabSmartGuard?.classList.add('hidden');
                 }
