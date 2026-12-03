@@ -720,6 +720,27 @@ function renderGuardCampusesAndCheckpoints() {
     }).join('');
 }
 
+window.openAddCampusModal = () => {
+    document.getElementById('sgCampusCode').value = `CS${GuardState.campuses.length + 1}`;
+    document.getElementById('sgCampusModal')?.classList.remove('hidden');
+};
+
+window.saveCampusFromModal = async () => {
+    const name = document.getElementById('sgCampusName').value.trim();
+    const code = document.getElementById('sgCampusCode').value.trim();
+    const quotaPerShift = parseInt(document.getElementById('sgCampusQuota').value || '1', 10);
+    const address = document.getElementById('sgCampusAddress').value.trim();
+    if (!name || !code) {
+        window.showToast('Vui lòng nhập tên và mã cơ sở!', 'warning');
+        return;
+    }
+    await addDoc(collection(GuardState.db, 'guard_campuses'), {
+        name, code, quotaPerShift, address, isMain: false, lat: 10.7326, lng: 106.6789, createdAt: serverTimestamp()
+    });
+    document.getElementById('sgCampusModal')?.classList.add('hidden');
+    window.showToast('Đã thêm cơ sở mới thành công!', 'success');
+};
+
 window.updateCpSummaryPreview = () => {
     const cSel = document.getElementById('sgCpCampus');
     const aSel = document.getElementById('sgCpArea');

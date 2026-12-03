@@ -775,7 +775,7 @@
 
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <div class="flex flex-wrap gap-2">
-                                            <button onclick="window.switchSmartGuardSubTab('campuses')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl cursor-pointer">🏢 + Thêm Cơ Sở</button>
+                                            <button onclick="window.openAddCampusModal()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl cursor-pointer">🏢 + Thêm Cơ Sở</button>
                                             <button onclick="window.openAddShiftModal()" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold rounded-xl shadow cursor-pointer">+ Phân Công Ca</button>
                                             <button onclick="window.showToast('Đã đồng bộ lịch luân phiên!', 'success')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl cursor-pointer">✨ Sinh Lịch Luân Phiên</button>
                                             <button onclick="window.showToast('Cấu hình luân phiên: Ca 24H / Kíp 1 / Kíp 2', 'info')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl cursor-pointer">📅 Cấu Hình Luân Phiên</button>
@@ -849,7 +849,10 @@
                                         <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">📍 Quản Lý Điểm Tuần Tra & Thẻ Mã QR</h3>
                                         <p class="text-[11px] text-slate-400 mt-0.5">Thiết lập tọa độ WGS-84, bán kính GPS cho phép, và tạo thẻ QR in ấn tiêu chuẩn</p>
                                     </div>
-                                    <button onclick="window.openAddCheckpointModal()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold rounded-xl shadow cursor-pointer">+ Thêm Điểm Tuần Tra Mới</button>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="window.openAddCampusModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold rounded-xl cursor-pointer">🏢 + Thêm Cơ Sở</button>
+                                        <button onclick="window.openAddCheckpointModal()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold rounded-xl shadow cursor-pointer">+ Thêm Điểm Tuần Tra Mới</button>
+                                    </div>
                                 </div>
                                 <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3">
                                     <p class="text-xs text-slate-300">Tổng số điểm tuần tra: <strong id="sg-cp-total-count" class="text-white">0</strong></p>
@@ -1657,6 +1660,27 @@
                 <select id="sgShiftType" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white"><option value="24h">Ca Trực 24H (06:00 - 06:00)</option><option value="kip1">Kíp 1 (06:00 - 18:00)</option><option value="kip2">Kíp 2 (18:00 - 06:00)</option></select>
                 <select id="sgShiftStatus" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white"><option value="on_duty">Đang trực</option><option value="off_duty">Nghỉ ca (off_duty)</option></select>
                 <button onclick="window.saveShiftFromModal()" class="w-full py-2.5 bg-indigo-600 text-white font-bold text-xs rounded-xl">Lưu Phân Công</button>
+            </div>
+        </div>
+    </div>
+    <div id="sgCampusModal" class="fixed inset-0 z-[85] hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="document.getElementById('sgCampusModal').classList.add('hidden')"></div>
+            <div class="bg-[#0f172a] border border-slate-800 text-slate-100 rounded-3xl p-5 sm:p-6 max-w-md w-full relative z-10 shadow-2xl space-y-3">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+                    <h3 class="font-black text-base text-white">🏢 Thêm Cơ Sở Mới</h3>
+                    <button onclick="document.getElementById('sgCampusModal').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+                </div>
+                <input type="text" id="sgCampusName" placeholder="Tên cơ sở (VD: Cơ sở 8: Nguyễn Văn Linh)" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="sgCampusCode" placeholder="Mã cơ sở (VD: CS8)" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                    <input type="number" id="sgCampusQuota" value="1" min="1" placeholder="Định biên BV/ca" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                </div>
+                <input type="text" id="sgCampusAddress" placeholder="Địa chỉ cơ sở..." class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 text-white rounded-xl">
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="document.getElementById('sgCampusModal').classList.add('hidden')" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-bold rounded-xl">Hủy</button>
+                    <button onclick="window.saveCampusFromModal()" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold rounded-xl">Lưu Cơ Sở</button>
+                </div>
             </div>
         </div>
     </div>
