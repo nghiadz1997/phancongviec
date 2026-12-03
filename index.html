@@ -162,35 +162,35 @@
             
             <!-- Desktop Top Navigation Tabs (Hidden on mobile, mobile uses bottom nav) -->
             <div class="hidden sm:block px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-slate-50/80">
-                <div class="max-w-7xl mx-auto flex space-x-8">
-                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 focus:outline-none transition-colors flex items-center gap-2">
+                <div class="max-w-7xl mx-auto flex space-x-4 lg:space-x-5 overflow-x-auto no-scrollbar">
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="py-3 text-xs lg:text-[13px] whitespace-nowrap font-semibold text-blue-600 border-b-2 border-blue-600 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                         Tổng Quan & Tiến Độ
                     </button>
-                    <button onclick="switchTab('tasks')" id="tab-tasks" class="py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
+                    <button onclick="switchTab('tasks')" id="tab-tasks" class="py-3 text-xs lg:text-[13px] whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         Công Việc Bảo Trì
                         <span id="taskCountBadge" class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
                     </button>
-                    <button onclick="switchTab('tree-tasks')" id="tab-tree-tasks" class="py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
+                    <button onclick="switchTab('tree-tasks')" id="tab-tree-tasks" class="py-3 text-xs lg:text-[13px] whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
                         Công Việc Cây Xanh
                         <span id="treeCountBadge" class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
                     </button>
-                    <button onclick="switchTab('smartclean')" id="tab-smartclean" class="hidden py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
+                    <button onclick="switchTab('smartclean')" id="tab-smartclean" class="hidden py-3 text-xs lg:text-[13px] whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                         <span>Công Việc Tạp Vụ</span>
                         <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Mới</span>
                     </button>
-                    <button onclick="switchTab('smartguard')" id="tab-smartguard" class="hidden py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
+                    <button onclick="switchTab('smartguard')" id="tab-smartguard" class="hidden py-3 text-xs lg:text-[13px] whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         <span>Công Việc Bảo Vệ</span>
                     </button>
-                    <button onclick="switchTab('analytics')" id="tab-analytics" class="py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
+                    <button onclick="switchTab('analytics')" id="tab-analytics" class="py-3 text-xs lg:text-[13px] whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                         Thống Kê Khu Vực
                     </button>
-                    <button onclick="switchTab('users')" id="tab-users" class="hidden py-3 text-sm font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
+                    <button onclick="switchTab('users')" id="tab-users" class="hidden py-3 text-xs lg:text-[13px] whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 border-b-2 border-transparent hover:border-slate-300 focus:outline-none transition-colors flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                         Quản Lý Người Dùng
                     </button>
@@ -645,7 +645,7 @@
                                 <p class="text-xs text-slate-300">Smart Check-in 24H, Tuần tra chống gian lận ≤ 20m, Bản đồ 4 màu & SOS khẩn cấp.</p>
                             </div>
                         </div>
-                        <button onclick="window.openGuardSosModal()" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs shadow-lg animate-pulse cursor-pointer">🚨 BÁO SỰ CỐ (SOS)</button>
+                        <button onclick="window.openGuardSosModal()" class="hidden">🚨</button>
                     </div>
 
                     <!-- GIAO DIỆN MOBILE APP CHO BẢO VỆ -->
@@ -675,7 +675,6 @@
                         <button onclick="window.switchSmartGuardSubTab('campuses')" id="sg-tab-campuses" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">🏢 Cơ Sở & Chốt QR</button>
                         <button onclick="window.switchSmartGuardSubTab('patrol_logs')" id="sg-tab-patrol_logs" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">📜 Nhật Ký Tuần Tra</button>
                         <button onclick="window.switchSmartGuardSubTab('reports')" id="sg-tab-reports" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer">📈 Báo Cáo & Excel</button>
-                        <button onclick="window.switchSmartGuardSubTab('sos')" id="sg-tab-sos" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-rose-600 border border-rose-200 whitespace-nowrap cursor-pointer">🚨 Cảnh Báo SOS</button>
                     </div>
 
                     <!-- SUB-VIEWS ADMIN / MANAGER -->
