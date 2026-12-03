@@ -54,6 +54,7 @@ export const SAMPLE_STAFF_CHUNG = {
     fullName: "Nguyễn Thị Chung",
     staffCode: "NV-NTC-01",
     phone: "0908 123 456",
+    campus: "Cơ sở chính",
     assignedAreas: [
         "Khu B, từ Văn phòng Khoa CNTT-KTĐ đến A0.32",
         "Văn phòng Khoa CNTT-KTĐ và Văn phòng Khoa Y Dược",
@@ -522,14 +523,28 @@ function renderStaffList() {
     const listEl = document.getElementById('sc-staff-cards');
     if (!listEl) return;
 
-    const staff = SmartCleanState.staffList;
+    const searchKw = (document.getElementById('sc-search-staff')?.value || '').toLowerCase().trim();
+    const campusFilter = document.getElementById('sc-filter-staff-campus')?.value || 'all';
+
+    const staff = SmartCleanState.staffList.filter(s => {
+        const campus = s.campus || 'Cơ sở chính';
+        const matchCampus = campusFilter === 'all' || campus === campusFilter;
+        const matchSearch = !searchKw ||
+            (s.fullName || '').toLowerCase().includes(searchKw) ||
+            (s.staffCode || '').toLowerCase().includes(searchKw) ||
+            campus.toLowerCase().includes(searchKw);
+        return matchCampus && matchSearch;
+    });
+
     const role = SmartCleanState.currentUserData?.role;
     const canEdit = (role === 'admin' || role === 'phophong');
 
     if (staff.length === 0) {
         listEl.innerHTML = `
             <div class="col-span-full p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs italic">
-                Chưa có hồ sơ nhân viên vệ sinh nào. Bấm "+ Thêm Nhân Viên" để khởi tạo.
+                ${SmartCleanState.staffList.length === 0
+                    ? 'Chưa có hồ sơ nhân viên vệ sinh nào. Bấm "+ Thêm Nhân Viên" để khởi tạo.'
+                    : 'Không tìm thấy nhân viên phù hợp với bộ lọc.'}
             </div>
         `;
         return;
@@ -551,12 +566,15 @@ function renderStaffList() {
                             </div>
                             <div>
                                 <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${s.fullName}</h4>
-                                <div class="flex items-center gap-2 mt-0.5">
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                                         ${s.staffCode || 'NV-VS'}
                                     </span>
                                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
                                         ${isActive ? 'Đang làm việc' : 'Ngừng phân công'}
+                                    </span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                                        🏢 ${s.campus || 'Cơ sở chính'}
                                     </span>
                                 </div>
                             </div>
@@ -1230,6 +1248,7 @@ window.openAddStaffModal = () => {
     document.getElementById('scStaffFullName').value = "";
     document.getElementById('scStaffCode').value = `NV-VS-${String(SmartCleanState.staffList.length + 1).padStart(2, '0')}`;
     document.getElementById('scStaffPhone').value = "";
+    document.getElementById('scStaffCampus').value = "Cơ sở chính";
     document.getElementById('scStaffAreas').value = "";
     document.getElementById('scStaffNote').value = "";
     document.getElementById('scStaffStatus').value = "active";
@@ -1244,6 +1263,7 @@ window.openEditStaffModal = (staffId) => {
     document.getElementById('scStaffFullName').value = s.fullName || '';
     document.getElementById('scStaffCode').value = s.staffCode || '';
     document.getElementById('scStaffPhone').value = s.phone || '';
+    document.getElementById('scStaffCampus').value = s.campus || 'Cơ sở chính';
     document.getElementById('scStaffAreas').value = (s.assignedAreas || []).join('\n');
     document.getElementById('scStaffNote').value = s.note || '';
     document.getElementById('scStaffStatus').value = s.status || 'active';
@@ -1259,6 +1279,7 @@ window.saveStaffFromModal = async () => {
     const fullName = document.getElementById('scStaffFullName').value.trim();
     const staffCode = document.getElementById('scStaffCode').value.trim();
     const phone = document.getElementById('scStaffPhone').value.trim();
+    const campus = document.getElementById('scStaffCampus').value || 'Cơ sở chính';
     const areasRaw = document.getElementById('scStaffAreas').value.trim();
     const note = document.getElementById('scStaffNote').value.trim();
     const status = document.getElementById('scStaffStatus').value;
@@ -1274,6 +1295,7 @@ window.saveStaffFromModal = async () => {
         fullName,
         staffCode,
         phone,
+        campus,
         assignedAreas,
         note,
         status,
