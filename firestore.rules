@@ -82,6 +82,10 @@ service cloud.firestore {
       allow read: if isAuthenticated() && isGuardOrManager();
       allow write: if isAuthenticated() && isManager();
     }
+    match /guard_routes/{docId} {
+      allow read: if isAuthenticated() && isGuardOrManager();
+      allow write: if isAuthenticated() && isManager();
+    }
     match /guard_shifts/{docId} {
       allow read: if isAuthenticated() && isGuardOrManager();
       allow write: if isAuthenticated() && isManager();

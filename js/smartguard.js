@@ -11,6 +11,7 @@ export const GuardState = {
     currentUserData: null,
     campuses: [],
     checkpoints: [],
+    routes: [],
     shifts: [],
     checkins: [],
     patrols: [],
@@ -96,6 +97,7 @@ export async function initSmartGuardModule(currentUserData, db, auth) {
     const collections = [
         { name: 'guard_campuses', key: 'campuses' },
         { name: 'guard_checkpoints', key: 'checkpoints' },
+        { name: 'guard_routes', key: 'routes' },
         { name: 'guard_shifts', key: 'shifts' },
         { name: 'guard_checkins', key: 'checkins' },
         { name: 'guard_patrols', key: 'patrols' },
@@ -160,7 +162,7 @@ export function renderSmartGuardUI() {
     const navBar = document.getElementById('sg-admin-nav');
     const mobilePanel = document.getElementById('sg-view-mobile_guard');
     const adminPanels = [
-        'dashboard', 'map', 'checkin', 'shifts', 'campuses', 'patrol_logs', 'reports', 'sos'
+        'dashboard', 'map', 'checkin', 'shifts', 'routes', 'campuses', 'patrol_logs', 'reports', 'sos'
     ];
 
     if (isMobileGuard) {
@@ -196,6 +198,7 @@ export function renderSmartGuardUI() {
         case 'map': renderGuardMap(); break;
         case 'checkin': renderGuardCheckinMonitor(); break;
         case 'shifts': renderGuardShifts(); break;
+        case 'routes': renderGuardRoutes(); break;
         case 'campuses': renderGuardCampusesAndCheckpoints(); break;
         case 'patrol_logs': renderGuardPatrolLogs(); break;
         case 'reports': renderGuardMonthlyReport(); break;
@@ -617,33 +620,104 @@ window.saveShiftFromModal = async () => {
 // ==========================================
 // 10. QUẢN LÝ CƠ SỞ, CHỐT QR/GPS & IN THẺ QR
 // ==========================================
-function renderGuardCampusesAndCheckpoints() {
-    const campusList = document.getElementById('sg-campuses-list');
-    if (campusList) {
-        campusList.innerHTML = GuardState.campuses.map(c => `
-            <div class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-                <div>
-                    <h4 class="font-extrabold text-sm text-slate-800">${c.name} <span class="text-[10px] font-mono bg-slate-100 px-1.5 py-0.5 rounded">${c.code}</span></h4>
-                    <p class="text-xs text-slate-500 mt-0.5">Định biên: <strong>${c.quotaPerShift || 1} bảo vệ / ca</strong> • Mã Check-in: <code class="bg-indigo-50 text-indigo-700 px-1 rounded">NSG-CI:${c.code}</code></p>
-                </div>
-                <button onclick="window.printQrCard('NSG-CI:${c.code}', 'CHECK-IN: ${c.name}')" class="px-3 py-1.5 bg-indigo-50 text-indigo-700 font-bold text-xs rounded-xl hover:bg-indigo-100">🖨️ In QR</button>
-            </div>`).join('');
+function renderGuardRoutes() {
+    const el = document.getElementById('sg-routes-list');
+    if (!el) return;
+    if (GuardState.routes.length === 0) {
+        el.innerHTML = `<div class="col-span-full p-8 text-center bg-[#0f172a] border border-slate-800 rounded-2xl text-slate-400 text-xs italic">Chưa có lộ trình tuần tra nào. Bấm "+ Tạo Lộ Trình Mới" để thiết lập tuyến dựa trên các điểm trên Maps.</div>`;
+        return;
     }
-
-    const cpList = document.getElementById('sg-checkpoints-list');
-    if (cpList) {
-        cpList.innerHTML = GuardState.checkpoints.map(cp => {
-            const campus = GuardState.campuses.find(c => c.id === cp.campusId);
-            return `
-                <div class="p-3.5 bg-white rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+    el.innerHTML = GuardState.routes.map(r => {
+        const campus = GuardState.campuses.find(c => c.id === r.campusId);
+        const cps = (r.checkpointIds || []).map(id => GuardState.checkpoints.find(c => c.id === id)).filter(Boolean);
+        const waypoints = cps.map(c => `${c.lat},${c.lng}`).join('/');
+        const gmapsDir = cps.length > 0 ? `https://www.google.com/maps/dir/${waypoints}` : '#';
+        return `
+            <div class="p-4 bg-[#0f172a] border border-slate-800 rounded-2xl space-y-2.5">
+                <div class="flex justify-between items-start gap-2">
                     <div>
-                        <p class="font-bold text-xs text-slate-800">${cp.name} <span class="font-mono text-[10px] text-slate-500">(${cp.code})</span></p>
-                        <p class="text-[11px] text-slate-500">${campus?.name || '—'} • GPS: ${cp.lat}, ${cp.lng}</p>
+                        <h4 class="font-extrabold text-sm text-white">${r.name}</h4>
+                        <p class="text-[11px] text-slate-400">${campus?.name || '—'} • Dự kiến: ${r.duration || '30 phút'}</p>
                     </div>
-                    <button onclick="window.printQrCard('${cp.code}', 'CHỐT: ${cp.name}')" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl">🖨️ In QR</button>
-                </div>`;
-        }).join('');
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">${cps.length} điểm</span>
+                </div>
+                <div class="text-[11px] text-slate-300 space-y-1">
+                    ${cps.map((c, idx) => `<div>${idx + 1}. ${c.name} <span class="text-slate-500 font-mono">(${c.code})</span></div>`).join('')}
+                </div>
+                ${cps.length > 0 ? `<a href="${gmapsDir}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:underline pt-1">🗺️ Xem tuyến trên Google Maps ↗</a>` : ''}
+            </div>`;
+    }).join('');
+}
+
+window.openAddRouteModal = () => {
+    const cSel = document.getElementById('sgRouteCampus');
+    if (cSel) cSel.innerHTML = GuardState.campuses.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    const box = document.getElementById('sgRouteCheckpointsBox');
+    if (box) {
+        box.innerHTML = GuardState.checkpoints.length === 0
+            ? `<p class="text-xs text-slate-400 italic p-2">Chưa có điểm tuần tra nào. Hãy thêm Điểm tuần tra & QR trước.</p>`
+            : GuardState.checkpoints.map(cp => `
+                <label class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded-lg text-xs cursor-pointer">
+                    <input type="checkbox" value="${cp.id}" class="sg-route-cp-chk">
+                    <span>${cp.name} (${cp.code})</span>
+                </label>`).join('');
     }
+    document.getElementById('sgRouteModal')?.classList.remove('hidden');
+};
+
+window.saveRouteFromModal = async () => {
+    const campusId = document.getElementById('sgRouteCampus').value;
+    const name = document.getElementById('sgRouteName').value.trim();
+    const duration = document.getElementById('sgRouteDuration').value.trim();
+    const checkpointIds = Array.from(document.querySelectorAll('.sg-route-cp-chk:checked')).map(el => el.value);
+    if (!name || checkpointIds.length === 0) {
+        window.showToast('Vui lòng nhập tên lộ trình và chọn ít nhất 1 điểm tuần tra!', 'warning');
+        return;
+    }
+    await addDoc(collection(GuardState.db, 'guard_routes'), {
+        campusId, name, duration, checkpointIds, createdAt: serverTimestamp()
+    });
+    document.getElementById('sgRouteModal')?.classList.add('hidden');
+    window.showToast('Đã lưu lộ trình tuần tra mới!', 'success');
+};
+
+function renderGuardCampusesAndCheckpoints() {
+    const filterSel = document.getElementById('sg-cp-campus-filter');
+    if (filterSel && filterSel.options.length <= 1) {
+        GuardState.campuses.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = c.name;
+            filterSel.appendChild(opt);
+        });
+    }
+    const campusFilter = filterSel?.value || 'all';
+    const filteredCps = GuardState.checkpoints.filter(cp => campusFilter === 'all' || cp.campusId === campusFilter);
+
+    const countEl = document.getElementById('sg-cp-total-count');
+    if (countEl) countEl.innerText = filteredCps.length;
+
+    const tbody = document.getElementById('sg-checkpoints-table-body');
+    if (!tbody) return;
+    if (filteredCps.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400 text-xs">Chưa có điểm tuần tra nào. Hãy bấm <strong>+ Thêm Điểm Tuần Tra Mới</strong> để tạo điểm GPS & mã QR thật.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = filteredCps.map(cp => {
+        const campus = GuardState.campuses.find(c => c.id === cp.campusId);
+        return `
+            <tr class="border-b border-slate-800 text-xs">
+                <td class="p-3 font-mono text-emerald-400 font-bold">${cp.code}</td>
+                <td class="p-3"><p class="font-bold text-white">${cp.name}</p><p class="text-[11px] text-slate-400">${campus?.name || '—'}</p></td>
+                <td class="p-3 font-mono text-[11px] text-slate-300">${cp.lat}, ${cp.lng}</td>
+                <td class="p-3 text-slate-300">≤ 20m</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">QR + GPS</span></td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Hoạt động</span></td>
+                <td class="p-3 text-right">
+                    <button onclick="window.printQrCard('${cp.code}', 'CHỐT: ${cp.name}')" class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded-lg text-[10px] font-bold cursor-pointer">🖨️ In QR</button>
+                </td>
+            </tr>`;
+    }).join('');
 }
 
 window.saveCheckpointFromModal = async () => {
